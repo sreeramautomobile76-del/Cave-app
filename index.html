@@ -84,6 +84,9 @@ input:focus,select:focus,textarea:focus{border-color:#1670e8}
 .badge-adopted{background:#ebf8ff;color:#2b6cb0;border:1px solid #bee3f8}
 .badge-cust{background:#edf2f7;color:#2d3748;font-size:10px;padding:2px 6px;border-radius:4px;margin-right:4px;font-weight:normal}
 .unread-badge{background:#25d366;color:white;font-size:11px;font-weight:bold;padding:2px 7px;border-radius:10px;margin-left:6px;display:inline-block}
+.chat-unread-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;margin-left:8px;border-radius:999px;background:#e53e3e;color:#fff;font-size:11px;font-weight:800;line-height:1;vertical-align:middle;box-shadow:0 2px 6px rgba(229,62,62,.35)}
+.tile .chat-unread-badge{position:relative;top:-1px}
+html.dark .chat-unread-badge{background:#fc8181;color:#1a2336}
 
 /* Micro inline status bars */
 .inline-bars{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:bold;margin-left:6px}
@@ -238,6 +241,72 @@ mark.hl{background:#fff2a8;color:inherit;border-radius:3px;padding:0 1px}
 .item-meta-edited{color:#b7791f;pointer-events:auto;cursor:pointer}
 html.dark .item-meta-new{color:#77aaee;opacity:.5;background:transparent;border:0}
 html.dark .item-meta-edited{color:#e9bd7c;opacity:.55;background:transparent;border:0}
+.item-brand{font-size:11.5px;font-weight:800;color:var(--cave-accent,#1670e8);opacity:.85;letter-spacing:.2px}
+html.dark .item-brand{color:#77aaee;opacity:.9}
+.sync-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 14px;border-radius:16px;border:1px solid #e2e8f0;background:#fff;box-shadow:0 4px 14px rgba(23,43,77,.06)}
+.sync-card-left{display:flex;align-items:center;gap:10px;min-width:0}
+.sync-card b{display:block;font-size:14px;color:#1b2559}
+.sync-detail{font-size:11.5px;color:#71809a;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52vw}
+.sync-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:#a0aec0;box-shadow:0 0 0 4px rgba(160,174,192,.18)}
+.sync-card.tone-ok .sync-dot{background:#25d366;box-shadow:0 0 0 4px rgba(37,211,102,.18)}
+.sync-card.tone-bad .sync-dot{background:#e53e3e;box-shadow:0 0 0 4px rgba(229,62,62,.16)}
+.sync-card.tone-syncing .sync-dot{background:#1670e8;box-shadow:0 0 0 4px rgba(22,112,232,.18);animation:syncPulse 1s ease-in-out infinite}
+@keyframes syncPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.7}}
+.sync-fix-btn{flex-shrink:0;border:0;border-radius:999px;padding:9px 14px;font-size:12px;font-weight:800;background:linear-gradient(135deg,var(--cave-accent,#1670e8),var(--cave-accent2,#54a4ff));color:#fff}
+.sync-card.tone-bad .sync-fix-btn{background:linear-gradient(135deg,#e53e3e,#fc8181)}
+html.dark .sync-card{background:#1a2336;border-color:#2c3850;box-shadow:none}
+html.dark .sync-card b{color:#e3e9f5}
+html.dark .sync-detail{color:#9fb0cc}
+#app.team-chat-active .nav{display:none!important}
+#app.team-chat-active .main-content{padding-bottom:0!important}
+#app.team-chat-active #page{padding:0!important}
+.team-chat-page{display:flex;flex-direction:column;height:100dvh;min-height:100dvh;background:linear-gradient(180deg,#eef3fb 0%,#f7f9fc 40%,#f7f9fc 100%);margin:0 -18px;padding:0 12px}
+html.dark .team-chat-page{background:linear-gradient(180deg,#121a2b 0%,#1a2336 45%,#1a2336 100%)}
+.team-chat-head{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 4px 10px;position:sticky;top:0;z-index:5;background:inherit}
+.team-chat-head .chat-title{flex:1;min-width:0}
+.team-chat-head .chat-title b{display:block;font-size:17px;color:#1b2559}
+.team-chat-head .chat-title span{font-size:11.5px;color:#71809a}
+html.dark .team-chat-head .chat-title b{color:#e3e9f5}
+.team-chat-msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 4px 14px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth}
+.chat-day{align-self:center;margin:10px 0 6px;padding:4px 12px;border-radius:999px;background:rgba(27,37,89,.08);color:#4a5568;font-size:11px;font-weight:800}
+html.dark .chat-day{background:rgba(255,255,255,.08);color:#9fb0cc}
+.chat-bubble{max-width:82%;padding:9px 12px 7px;border-radius:16px;font-size:14px;line-height:1.4;word-break:break-word;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.chat-bubble.me{align-self:flex-end;background:linear-gradient(135deg,var(--cave-accent,#1670e8),var(--cave-accent2,#54a4ff));color:#fff;border-bottom-right-radius:5px}
+.chat-bubble.them{align-self:flex-start;background:#fff;border:1px solid #e8edf5;color:#1b2559;border-bottom-left-radius:5px}
+.chat-bubble.pending{opacity:.72}
+.chat-bubble.failed{opacity:.9;box-shadow:inset 0 0 0 1px rgba(229,62,62,.45)}
+.chat-meta{font-size:11px;opacity:.85;margin-bottom:2px;font-weight:800}
+.chat-time{font-size:10px;opacity:.72;margin-top:4px;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.chat-ticks{font-size:11px;letter-spacing:-1px}
+.chat-reply-preview{margin:0 0 6px;padding:6px 8px;border-radius:8px;border-left:3px solid rgba(255,255,255,.7);background:rgba(0,0,0,.12);font-size:12px;opacity:.95}
+.chat-bubble.them .chat-reply-preview{border-left-color:var(--cave-accent,#1670e8);background:#f0f5ff}
+.chat-doubt{margin-top:6px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.16);font-size:12.5px}
+.chat-bubble.them .chat-doubt{background:#eef5ff;color:#1b2559}
+.chat-composer-wrap{padding:0 0 calc(8px + env(safe-area-inset-bottom,0px));background:inherit;position:sticky;bottom:0}
+.chat-reply-bar{display:none;align-items:center;gap:8px;padding:8px 10px;margin:0 0 6px;border-radius:12px;background:#fff;border:1px solid #e2e8f0;font-size:12.5px}
+.chat-reply-bar.show{display:flex}
+.chat-reply-bar b{display:block;color:var(--cave-accent,#1670e8);font-size:11px}
+.chat-reply-bar span{color:#4a5568;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:70vw}
+.chat-composer{display:flex;align-items:flex-end;gap:8px;padding:8px 2px 4px}
+.chat-composer textarea{flex:1;margin:0;padding:11px 14px;border-radius:22px;min-height:44px;max-height:110px;resize:none;line-height:1.35;border:1px solid #dbe3ef;background:#fff}
+.chat-icon-btn{width:44px;height:44px;border:0;border-radius:50%;background:#eef2f9;color:#1b2559;font-size:18px;display:grid;place-items:center;flex-shrink:0}
+.chat-icon-btn.rec{background:#fee2e2;color:#e53e3e;animation:syncPulse 1s ease-in-out infinite}
+.chat-send{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--cave-accent,#1670e8),var(--cave-accent2,#54a4ff));color:#fff;font-size:18px;display:grid;place-items:center;flex-shrink:0}
+.chat-rec-bar{display:none;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border-radius:14px;background:#fff5f5;border:1px solid #fecaca;color:#c53030;font-size:13px;font-weight:700}
+.chat-rec-bar.show{display:flex}
+.chat-rec-bar .rec-dot{width:8px;height:8px;border-radius:50%;background:#e53e3e;animation:syncPulse .8s ease-in-out infinite}
+.chat-empty{text-align:center;padding:40px 16px;color:#71809a}
+.chat-empty .big{font-size:42px;margin-bottom:8px}
+.chat-menu-sheet{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:1200;display:flex;align-items:flex-end;justify-content:center}
+.chat-menu-sheet .sheet{width:100%;max-width:480px;background:#fff;border-radius:18px 18px 0 0;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.chat-menu-sheet .sheet button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:14px 18px;font-size:15px;font-weight:650;color:#1b2559;border-bottom:1px solid #f0f2f5}
+html.dark .chat-bubble.them{background:#1a2336;border-color:#2c3850;color:#e3e9f5}
+html.dark .chat-composer{border-top-color:#2c3850}
+html.dark .chat-composer textarea{background:#202b42;border-color:#2c3850;color:#e3e9f5}
+html.dark .chat-icon-btn{background:#202b42;color:#e3e9f5}
+html.dark .chat-bubble.them .chat-doubt{background:#1c2f4d;color:#e3e9f5}
+html.dark .chat-reply-bar,html.dark .chat-rec-bar,html.dark .chat-menu-sheet .sheet,html.dark .chat-menu-sheet .sheet button{background:#1a2336;border-color:#2c3850;color:#e3e9f5}
+html.dark .chat-reply-bar span{color:#9fb0cc}
 .modal.add-items-modal{display:flex;flex-direction:column;max-height:88dvh;overflow:hidden}
 .modal.add-items-modal .items-box{flex:1 1 auto;min-height:56px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .modal.add-items-modal>*{flex-shrink:0}
@@ -767,27 +836,96 @@ function _dk(id){ return "CAVE_DIRTY_" + id; }
 var SYNC_STATE = { connected: null, lastOk: 0, lastRead: 0, lastErr: "", toastAt: 0 };
 function syncFail(msg){
   SYNC_STATE.lastErr = String(msg || "Unknown error");
+  SYNC_STATE.syncing = false;
   var n = Date.now();
   if(n - SYNC_STATE.toastAt > 20000){ SYNC_STATE.toastAt = n; try { showToast("Sync problem: " + SYNC_STATE.lastErr); } catch(e){} }
+  try { if(typeof refreshSyncCard === "function") refreshSyncCard(); } catch(e){}
 }
-function syncNow(){
-  if(!hasFB) return;
+var _syncBusy = false, _syncQueued = false;
+function syncNow(force){
+  if(!hasFB){ SYNC_STATE.lastErr = "Firebase offline / not loaded"; try { if(typeof refreshSyncCard === "function") refreshSyncCard(); } catch(e){} return; }
+  if(!navigator.onLine){ SYNC_STATE.connected = false; SYNC_STATE.lastErr = "No internet"; try { if(typeof refreshSyncCard === "function") refreshSyncCard(); } catch(e){} return; }
   const b = current();
   if(!b) return;
+  if(_syncBusy){ _syncQueued = true; return; }
   const id = b.id;
+  _syncBusy = true;
+  SYNC_STATE.syncing = true;
+  try { if(typeof refreshSyncCard === "function") refreshSyncCard(); } catch(e){}
   try {
     db.ref("businesses/" + id).transaction(function(remote){
       const cur = data.businesses.find(function(x){ return x.id === id; }) || b;
       return JSON.parse(JSON.stringify(mergeBusiness(remote, cur)));
     }, function(err, committed){
-      if(err){ syncFail((err.code || err.message || err) + ""); return; }
-      if(committed){ SYNC_STATE.lastOk = Date.now(); SYNC_STATE.lastErr = ""; try { localStorage.removeItem(_dk(id)); } catch(e){} }
+      _syncBusy = false;
+      SYNC_STATE.syncing = false;
+      if(err){ syncFail((err.code || err.message || err) + ""); }
+      else if(committed){
+        SYNC_STATE.lastOk = Date.now();
+        SYNC_STATE.lastErr = "";
+        try { localStorage.removeItem(_dk(id)); } catch(e){}
+      } else {
+        SYNC_STATE.lastErr = "Sync conflict — retrying…";
+        setTimeout(function(){ syncNow(true); }, 1200);
+      }
+      try { if(typeof refreshSyncCard === "function") refreshSyncCard(); } catch(e){}
+      if(_syncQueued){ _syncQueued = false; setTimeout(function(){ syncNow(true); }, 400); }
     }, true);
-  } catch(e){}
+  } catch(e){
+    _syncBusy = false;
+    SYNC_STATE.syncing = false;
+    syncFail((e && e.message) || "Sync failed");
+  }
 }
 function updateNetBadge(){
   const el = document.getElementById("netBadge");
   if(el) el.style.display = navigator.onLine ? "none" : "block";
+  try { if(typeof refreshSyncCard === "function") refreshSyncCard(); } catch(e){}
+}
+function syncStatusInfo(){
+  var online = !!navigator.onLine;
+  var conn = SYNC_STATE.connected;
+  var err = SYNC_STATE.lastErr || "";
+  var syncing = !!SYNC_STATE.syncing;
+  var label, tone, detail;
+  if(syncing){ label = "Syncing…"; tone = "syncing"; detail = "Uploading latest changes"; }
+  else if(!online || conn === false){ label = "Offline"; tone = "bad"; detail = err || "Changes saved on this phone only"; }
+  else if(err){ label = "Sync problem"; tone = "bad"; detail = err; }
+  else if(SYNC_STATE.lastOk){ label = "Synced"; tone = "ok"; detail = "Last sync " + new Date(SYNC_STATE.lastOk).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
+  else if(conn === true){ label = "Online"; tone = "ok"; detail = "Waiting for first sync"; }
+  else { label = "Checking…"; tone = "idle"; detail = "Connecting to cloud"; }
+  return { label: label, tone: tone, detail: detail };
+}
+function syncCardHtml(){
+  var s = syncStatusInfo();
+  return '<div class="sync-card tone-' + s.tone + '" id="homeSyncCard">' +
+    '<div class="sync-card-left"><span class="sync-dot"></span><div><b id="syncCardLabel">' + esc(s.label) + '</b><div class="sync-detail" id="syncCardDetail">' + esc(s.detail) + '</div></div></div>' +
+    '<button type="button" class="sync-fix-btn" onclick="fixSyncFromDashboard()">' + (s.tone === "bad" ? "Fix sync" : "Sync now") + '</button>' +
+  '</div>';
+}
+function refreshSyncCard(){
+  var card = document.getElementById("homeSyncCard");
+  if(!card) return;
+  var s = syncStatusInfo();
+  card.className = "sync-card tone-" + s.tone;
+  var lab = document.getElementById("syncCardLabel");
+  var det = document.getElementById("syncCardDetail");
+  if(lab) lab.textContent = s.label;
+  if(det) det.textContent = s.detail;
+  var btn = card.querySelector(".sync-fix-btn");
+  if(btn) btn.textContent = s.tone === "bad" ? "Fix sync" : "Sync now";
+}
+function fixSyncFromDashboard(){
+  vibrate(20);
+  showToast("Sync started…");
+  try { if(activeFirebaseRef){ activeFirebaseRef.off(); activeFirebaseRef = null; } } catch(e){}
+  try { listenToFirebase(); } catch(e){}
+  try {
+    var b = current();
+    if(b) localStorage.setItem(_dk(b.id), "1");
+  } catch(e){}
+  syncNow(true);
+  setTimeout(function(){ try { refreshSyncCard(); } catch(e){} }, 800);
 }
 
 const KEY = "CAVE_DATA_V12";
@@ -1113,6 +1251,7 @@ function createBusiness(){
   data.currentBusiness = id;
   updateDraftKey();
   data.currentUser = owner;
+  lockMemberToDevice(b.team[0].id, id);
   save();
   listenToFirebase();
   dashboard();
@@ -1125,16 +1264,26 @@ function joinBusiness(){
   let mobile = document.getElementById("jm").value.trim();
   if(!id || !name || !mobile){ alert("Please enter all details."); return; }
   if(!hasFB || !navigator.onLine){ alert("Internet connection is required to join a business."); return; }
+  var mobKey = normMobile(mobile);
+  if(mobKey.length < 10){ alert("Please enter a valid 10-digit mobile number. Identity is locked to mobile."); return; }
   
   db.ref("businesses/" + id).once("value", function(snapshot){
     let b = normB(snapshot.val());
     if(!b){ alert("Business ID not found in database!"); return; }
     if(!b.team) b.team = [];
-    let existingM = b.team.find(m => m && (m.mobile === mobile || String(m.name || "").toUpperCase() === name));
+    // Lock identity by mobile — never allow joining as someone else by name alone
+    let existingM = b.team.find(function(m){ return m && normMobile(m.mobile) && normMobile(m.mobile) === mobKey; });
     if(existingM){
       name = existingM.name;
+      if(!existingM.mobile) existingM.mobile = mobile;
     } else {
-      b.team.push({ id: genId("MEM"), name: name, mobile: mobile, role: "Member", isAdmin: false, isCreator: false });
+      var nameTaken = b.team.find(function(m){ return m && String(m.name || "").toUpperCase() === name; });
+      if(nameTaken){
+        alert("This name is already used by another member. Enter the same mobile number registered for that member, or use a different name.");
+        return;
+      }
+      existingM = { id: genId("MEM"), name: name, mobile: mobile, role: "Member", isAdmin: false, isCreator: false };
+      b.team.push(existingM);
     }
     
     let localIdx = data.businesses.findIndex(x => x.id === id);
@@ -1142,8 +1291,9 @@ function joinBusiness(){
     else data.businesses.push(b);
     
     data.currentBusiness = id;
-  updateDraftKey();
+    updateDraftKey();
     data.currentUser = name;
+    lockMemberToDevice(existingM.id, id);
     save();
     listenToFirebase();
     dashboard();
@@ -1160,11 +1310,39 @@ function current(){
   return b;
 }
 
+function deviceMemberKey(bizId){
+  return "CAVE_LOCKED_MEMBER_" + (bizId || data.currentBusiness || "none");
+}
+function getLockedMemberId(bizId){
+  try { return localStorage.getItem(deviceMemberKey(bizId)) || ""; } catch(e){ return ""; }
+}
+function lockMemberToDevice(memberId, bizId){
+  if(!memberId) return;
+  try { localStorage.setItem(deviceMemberKey(bizId), String(memberId)); } catch(e){}
+}
+function clearLockedMember(bizId){
+  try { localStorage.removeItem(deviceMemberKey(bizId)); } catch(e){}
+}
+function normMobile(m){
+  return String(m || "").replace(/\D/g, "").slice(-10);
+}
 function getCurrentMember() {
   let b = current();
   if(!b) return null;
-  let user = b.team.find(m => m.name === data.currentUser) || b.team[0];
-  return user;
+  var lockedId = getLockedMemberId(b.id);
+  if(lockedId){
+    var byId = (b.team || []).find(function(m){ return m && m.id === lockedId; });
+    if(byId){
+      if(byId.name && data.currentUser !== byId.name){ data.currentUser = byId.name; }
+      return byId;
+    }
+  }
+  let user = (b.team || []).find(function(m){ return m && m.name === data.currentUser; });
+  if(user){
+    if(user.id && !lockedId) lockMemberToDevice(user.id, b.id);
+    return user;
+  }
+  return null;
 }
 
 function dashboard(){
@@ -1197,11 +1375,13 @@ function dashboard(){
 }
 
 function forceResync(){
+  try { if(activeFirebaseRef){ activeFirebaseRef.off(); activeFirebaseRef = null; } } catch(e){}
   try { listenToFirebase(); } catch(e){}
   try { var b = current(); if(b) localStorage.setItem(_dk(b.id), "1"); } catch(e){}
-  syncNow();
+  syncNow(true);
   showToast("Sync started");
   try { if(currentScreen === "settings") pageSettings(); } catch(e){}
+  try { if(currentScreen === "home") refreshSyncCard(); } catch(e){}
 }
 function waIco(bg, emoji){
   return '<div class="wa-ico" style="background:' + bg + '">' + emoji + '</div>';
@@ -1333,6 +1513,7 @@ function openSettings(){
       waRow("closeSideMenu(); newOrder();", waIco("#25d366","＋"), "New order", "Create order for a customer") +
       waRow("closeSideMenu(); pageOrders(document.getElementById('nav-orders'));", waIco("#53bdeb","📋"), "Orders", ordersToday + " today · " + pending + " pending items") +
       waRow("closeSideMenu(); pageReceived();", waIco("#02a698","📥"), "Goods received", "Boxes, party and bill entries") +
+      waRow("closeSideMenu(); pageTeamChat();", waIco("#128c7e","💬"), 'Team chat <span id="menuChatUnread">' + chatUnreadBadgeHtml(countChatUnread()) + "</span>", (countChatUnread() > 0 ? (countChatUnread() + " unread") : "Text, voice & item doubts")) +
       waRow("closeSideMenu(); pageTeam(document.getElementById('nav-team'));", waIco("#7f66ff","👥"), "Team", ((b.team || []).length) + " members") +
       waRow("closeSideMenu(); pageCustomers(document.getElementById('nav-customers'));", waIco("#ff8a00","👤"), "Customers", ((b.customers || []).length) + " saved") +
       (canPackOrder() ? waRow("closeSideMenu(); pageActivity();", waIco("#e35d6a","📊"), "Activity & reports", "Team work and daily summary") : "") +
@@ -1377,7 +1558,7 @@ function pageSettings(){
 
       '<div class="settings-block">' +
         '<div class="wa-group-label">Account</div>' +
-        waRow("switchActiveUserModal();", waIco("#53bdeb","👤"), "Active user", esc(me ? (me.name + " · " + (me.role || "Member")) : "Not set")) +
+        waRow("switchActiveUserModal();", waIco("#53bdeb","👤"), "Your identity (locked)", esc(me ? (me.name + " · " + (me.role || "Member")) : "Not set")) +
         (canPackOrder() ? waRow("editBusinessProfile();", waIco("#7f66ff","🏢"), "Business profile", esc((b.owner || "Owner not set") + (b.mobile ? " · " + b.mobile : ""))) : "") +
         waRow("shareBusinessId();", waIco("#25d366","↗"), "Invite team", "Share business ID on WhatsApp") +
         waRow("copyBusinessID('" + esc(b.id) + "');", waIco("#02a698","ID"), "Copy business ID", esc(b.id)) +
@@ -1394,6 +1575,12 @@ function pageSettings(){
           '<button type="button" class="theme-choice green" data-theme="green" onclick="setCaveTheme(this.dataset.theme)">Green</button>' +
           '<button type="button" class="theme-choice purple" data-theme="purple" onclick="setCaveTheme(this.dataset.theme)">Purple</button>' +
         '</div></div>' +
+      '</div>' +
+
+      '<div class="settings-block">' +
+        '<div class="wa-group-label">Catalog (paste helpers)</div>' +
+        waRow("openUnitsSettings();", waIco("#02a698","📐"), "Units", "Default: " + esc(getDefaultUnit()) + " · " + getCatalogUnits().length + " units") +
+        waRow("openBrandsSettings();", waIco("#7f66ff","🏷"), "Brands", getCatalogBrands().length ? (getCatalogBrands().slice(0,3).join(", ") + (getCatalogBrands().length > 3 ? "…" : "")) : "e.g. SANDHAR, BOSCH") +
       '</div>' +
 
       '<div class="settings-block">' +
@@ -1439,26 +1626,91 @@ function pageSettings(){
   };
 }
 
-function switchActiveUserModal(){
-  let b = current();
-  let options = (b.team || []).map(m => '<option value="' + esc(m.name) + '" ' + (m.name === data.currentUser ? 'selected' : '') + '>' + esc(m.name) + ' (' + esc(m.role) + ')</option>').join('');
-  let modal = document.createElement("div");
+function openUnitsSettings(){
+  var b = current(); if(!b) return;
+  var units = getCatalogUnits();
+  var def = getDefaultUnit();
+  var modal = document.createElement("div");
   modal.className = "modal-overlay";
   modal.innerHTML =
-    '<div class="modal">' +
-      '<h3>Select Active User</h3>' +
-      '<p class="muted small">Choose your identity on this device:</p>' +
-      '<select id="activeUserSelect">' + options + '</select>' +
-      '<button class="btn" id="saveUserBtn">Set Active User</button>' +
+    '<div class="modal" style="max-height:90dvh;overflow-y:auto">' +
+      '<h3 style="margin-bottom:6px">📐 Units</h3>' +
+      '<p class="muted small" style="margin-bottom:10px">Paste list me quantity ke baad ye units pehchane jayenge. Default unit tab use hoga jab line me unit na ho.</p>' +
+      '<label class="small muted">Default unit</label>' +
+      '<input id="unitDefault" class="uppercase-input" value="' + esc(def) + '" style="margin:4px 0 10px">' +
+      '<label class="small muted">Units list (comma or new line)</label>' +
+      '<textarea id="unitList" rows="5" style="margin:4px 0 12px;font-size:14px">' + esc(units.join(", ")) + '</textarea>' +
+      '<div style="display:flex;gap:10px">' +
+        '<button class="btn secondary" style="margin:0;flex:1" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button>' +
+        '<button class="btn" style="margin:0;flex:1" id="saveUnitsBtn">Save</button>' +
+      '</div>' +
     '</div>';
   document.body.appendChild(modal);
-  document.getElementById("saveUserBtn").onclick = function(){
-    data.currentUser = document.getElementById("activeUserSelect").value;
+  document.getElementById("saveUnitsBtn").onclick = function(){
+    var defU = (document.getElementById("unitDefault").value || "PCS").trim().toUpperCase() || "PCS";
+    var raw = document.getElementById("unitList").value || "";
+    var list = raw.split(/[\n,;]+/).map(function(x){ return x.trim().toUpperCase(); }).filter(Boolean);
+    // unique keep order
+    var seen = {}, out = [];
+    list.forEach(function(u){ if(!seen[u]){ seen[u] = 1; out.push(u); } });
+    if(out.indexOf(defU) === -1) out.unshift(defU);
+    b.catalogUnits = out;
+    b.defaultUnit = defU;
+    b.profileUpdatedAt = Date.now();
     save();
     modal.remove();
-    document.querySelectorAll(".modal-overlay").forEach(function(m){ m.remove(); });
-    dashboard();
+    showToast("Units saved");
+    try { pageSettings(); } catch(e){}
   };
+}
+function openBrandsSettings(){
+  var b = current(); if(!b) return;
+  var brands = getCatalogBrands().slice().sort();
+  var modal = document.createElement("div");
+  modal.className = "modal-overlay";
+  modal.innerHTML =
+    '<div class="modal" style="max-height:90dvh;overflow-y:auto">' +
+      '<h3 style="margin-bottom:6px">🏷 Brands</h3>' +
+      '<p class="muted small" style="margin-bottom:10px">Paste me brand name detect hokar item se alag ho jayega. Example: <b>SANDHAR CL ASSY 5 NOS</b> → CL ASSY <span style="color:#1670e8">(SANDHAR)</span> · 5 NOS</p>' +
+      '<label class="small muted">Brand list (comma or new line)</label>' +
+      '<textarea id="brandList" rows="6" placeholder="SANDHAR, BOSCH, TVS, ENDURANCE" style="margin:4px 0 12px;font-size:14px">' + esc(brands.join(", ")) + '</textarea>' +
+      '<div style="display:flex;gap:10px">' +
+        '<button class="btn secondary" style="margin:0;flex:1" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button>' +
+        '<button class="btn" style="margin:0;flex:1" id="saveBrandsBtn">Save</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(modal);
+  document.getElementById("saveBrandsBtn").onclick = function(){
+    var raw = document.getElementById("brandList").value || "";
+    var list = raw.split(/[\n,;]+/).map(function(x){ return x.trim().toUpperCase(); }).filter(Boolean);
+    var seen = {}, out = [];
+    list.forEach(function(u){ if(!seen[u]){ seen[u] = 1; out.push(u); } });
+    b.catalogBrands = out;
+    b.profileUpdatedAt = Date.now();
+    save();
+    modal.remove();
+    showToast("Brands saved (" + out.length + ")");
+    try { pageSettings(); } catch(e){}
+  };
+}
+function switchActiveUserModal(){
+  let b = current();
+  let me = getCurrentMember();
+  let modal = document.createElement("div");
+  modal.className = "modal-overlay";
+  // Identity is locked to this phone — no free switching between teammates
+  modal.innerHTML =
+    '<div class="modal">' +
+      '<h3>Your identity</h3>' +
+      '<p class="muted small" style="margin-bottom:10px">This phone is locked to one team member so nobody can pick items in someone else\'s name.</p>' +
+      '<div style="padding:12px;border-radius:12px;background:#f1f5f9;margin-bottom:12px">' +
+        '<b style="font-size:16px">' + esc(me ? me.name : (data.currentUser || "Not set")) + '</b>' +
+        '<div class="muted small" style="margin-top:4px">' + esc(me ? (me.role || "Member") : "") + (me && me.mobile ? " · " + esc(me.mobile) : "") + '</div>' +
+      '</div>' +
+      '<p class="muted small" style="margin-bottom:12px">To use another person\'s account, exit this business and join again with <b>their mobile number</b>.</p>' +
+      '<button class="btn" onclick="this.closest(\'.modal-overlay\').remove()">OK</button>' +
+    '</div>';
+  document.body.appendChild(modal);
 }
 
 function confirmExitBusiness(){
@@ -1663,33 +1915,45 @@ function pageHome(btn){
   let pendingItems = allTodayItems.filter(function(it){ return it && !it.completed && !it.ordered && !it.noStock; }).length;
   let completedItems = allTodayItems.filter(function(it){ return it && it.completed; }).length;
   let receivedToday = (typeof recvList === "function" ? recvList() : []).filter(function(r){ return r && (r.date === todayIso || r.date === todayLabel); }).reduce(function(n,r){ return n + (Number(r.boxes)||0); },0);
-  function tile(icon,title,sub,onclick,accent){ return '<div class="tile" onclick="'+onclick+'"><div class="tile-ico" style="color:'+accent+';background:'+accent+'18">'+icon+'</div><b>'+title+'</b><span class="small muted" style="display:block">'+sub+'</span></div>'; }
+  function tile(icon,title,sub,onclick,accent,badgeHtml,subId){
+    return '<div class="tile" onclick="'+onclick+'"><div class="tile-ico" style="color:'+accent+';background:'+accent+'18">'+icon+'</div><b>'+title+(badgeHtml||'')+'</b><span class="small muted" style="display:block" '+(subId?'id="'+subId+'"':'')+'>'+sub+'</span></div>';
+  }
+  var meHome = getCurrentMember();
+  try { listenTeamChat(); } catch(e){}
+  var chatUnread = countChatUnread();
+  var chatBadge = chatUnreadBadgeHtml(chatUnread);
+  var chatSub = chatUnread > 0 ? (chatUnread + " unread message" + (chatUnread > 1 ? "s" : "")) : "Group text & voice for the team";
   document.getElementById("page").innerHTML =
-    '<div class="home-hero"><div class="home-hero-top"><div><div class="dashboard-kicker">BUSINESS OVERVIEW</div><h2>' + esc(getDailyQuote()) + '</h2><div class="date">' + esc(todayLabel) + ' · ' + esc(b.name) + '</div></div><div class="home-live">● LIVE DASHBOARD</div></div>' +
+    '<div class="home-hero"><div class="home-hero-top"><div><div class="dashboard-kicker">BUSINESS OVERVIEW</div><h2>' + esc(getDailyQuote()) + '</h2><div class="date">' + esc(todayLabel) + ' · ' + esc(b.name) + (meHome ? ' · ' + esc(meHome.name) : '') + '</div></div><div class="home-live">● LIVE DASHBOARD</div></div>' +
       '<div class="home-stats">' +
         '<div class="home-stat"><div class="ico">📋</div><b>' + todayOrders.length + '</b><span>Today’s orders</span></div>' +
         '<div class="home-stat"><div class="ico">⏳</div><b>' + pendingItems + '</b><span>Pending items</span></div>' +
         '<div class="home-stat"><div class="ico">✅</div><b>' + completedItems + '</b><span>Items completed</span></div>' +
-        '<div class="home-stat"><div class="ico">📦</div><b>' + receivedToday + '</b><span>Boxes received today</span></div>' +
+        '<div class="home-stat"><div class="ico">💬</div><b id="homeChatUnreadStat">' + chatUnread + '</b><span>Chat unread</span></div>' +
       '</div></div>' +
+    syncCardHtml() +
     '<div class="dashboard-title"><h2>Quick actions</h2><span class="small muted">Tap to open</span></div><div class="tilegrid">' +
       tile('➕','Create New Order','Add customer items','newOrder()','#2878ed') +
       tile('📋','View Orders',validOrdersCount + ' orders today','pageOrders(document.getElementById(\'nav-orders\'))','#7656d6') +
+      tile('💬','Team Chat',chatSub,'pageTeamChat()','#128c7e','<span id="tileChatUnread">' + chatBadge + '</span>','chatTileSub') +
       tile('👥','Team Members',current().team.length + ' members','pageTeam(document.getElementById(\'nav-team\'))','#15966b') +
       tile('👤','Customers',current().customers.length + ' saved customers','pageCustomers(document.getElementById(\'nav-customers\'))','#d97706') +
       tile('📥','Goods Received','Boxes, party and bill number','pageReceived()','#0891b2') +
       (canPackOrder() ? tile('📊','Activity & Reports','Team work and daily reports','pageActivity()','#dc4b66') : '') +
       tile('🌙','Dark Mode',isDarkMode() ? 'Currently enabled · tap to switch off' : 'Currently disabled · tap to switch on','toggleDarkMode()','#64748b') +
     '</div>';
+  try { updateChatUnreadBadges(); } catch(e){}
 }
 
 function active(btn){
   try{ stopOrderPresence(); }catch(e){}
+  if(currentScreen !== "teamChat"){ try{ stopChatVoice(true); }catch(e){} }
   vibrate(15);
   const appRoot = document.getElementById("app");
   if(appRoot) {
     appRoot.classList.toggle("stock-fullscreen", currentScreen === "stock");
     appRoot.classList.toggle("orders-fullscreen", currentScreen === "orders");
+    appRoot.classList.toggle("team-chat-active", currentScreen === "teamChat");
     appRoot.classList.remove("stock-chat-active");
   }
   try{ var tc=document.querySelector('meta[name="theme-color"]'); var th=document.documentElement.getAttribute('data-cave-theme')||'blue'; var accent=th==='green'?'#15966b':th==='purple'?'#7656d6':'#2878ed'; if(tc) tc.setAttribute('content',accent); }catch(e){}
@@ -2122,6 +2386,93 @@ function extractUrgentFromName(name){
   if(cleaned2 !== cleaned) urgent = true;
   cleaned = cleaned2.replace(/\s+/g, " ").trim();
   return { name: cleaned, urgent: urgent };
+}
+
+var DEFAULT_UNITS = ["PCS","PC","NOS","SET","KIT","BOX","PKT","KG","ITEMS","PAIR","PAIRS","PKT","ROLL","MTR","LTR"];
+function getCatalogUnits(){
+  var b = current();
+  var list = (b && Array.isArray(b.catalogUnits) && b.catalogUnits.length) ? b.catalogUnits : DEFAULT_UNITS;
+  return list.map(function(u){ return String(u || "").trim().toUpperCase(); }).filter(Boolean);
+}
+function getDefaultUnit(){
+  var b = current();
+  var d = (b && b.defaultUnit) ? String(b.defaultUnit).trim().toUpperCase() : "";
+  return d || "PCS";
+}
+function getCatalogBrands(){
+  var b = current();
+  var list = (b && Array.isArray(b.catalogBrands)) ? b.catalogBrands : [];
+  return list.map(function(x){ return String(x || "").trim().toUpperCase(); }).filter(Boolean)
+    .sort(function(a,c){ return c.length - a.length; }); // longest first
+}
+function unitPatternSource(){
+  var units = getCatalogUnits().slice().sort(function(a,c){ return c.length - a.length; });
+  if(!units.length) units = DEFAULT_UNITS.slice();
+  return units.map(function(u){ return u.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }).join("|");
+}
+function extractBrandFromName(name){
+  var n = String(name || "").replace(/\s+/g, " ").trim().toUpperCase();
+  if(!n) return { name: "", brand: "" };
+  var brands = getCatalogBrands();
+  function escRe(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+  for(var i = 0; i < brands.length; i++){
+    var br = brands[i];
+    if(!br) continue;
+    // Match brand as whole token, optionally inside parentheses
+    var re = new RegExp("(?:^|[\\s,;:\\-_/]+|\\()(" + escRe(br) + ")(?=$|[\\s,;:\\-_/]+|\\))", "i");
+    var m = n.match(re);
+    if(m){
+      var cleaned = n.replace(re, " ").replace(/\(\s*\)/g, " ").replace(/\s+/g, " ").trim();
+      cleaned = cleaned.replace(/^\(+|\)+$/g, "").replace(/\s+/g, " ").trim();
+      return { name: cleaned, brand: br };
+    }
+  }
+  return { name: n, brand: "" };
+}
+/** Parse one pasted line into name, qty, unit, brand, urgent */
+function parseItemLine(line){
+  var raw = String(line || "").replace(/\s+/g, " ").trim();
+  var out = { name: "", qty: 1, unit: getDefaultUnit(), brand: "", urgent: false };
+  if(!raw) return out;
+  var unitAlt = unitPatternSource();
+  var qty = 1, unit = getDefaultUnit(), name = raw;
+  var qtyMatch =
+    raw.match(new RegExp("\\s+[x×]\\s*(\\d+)\\s*(" + unitAlt + ")?$", "i")) ||
+    raw.match(new RegExp("\\s+(\\d+)\\s*(" + unitAlt + ")$", "i")) ||
+    raw.match(/\s+(\d+)\s*$/) ||
+    raw.match(new RegExp("^(\\d+)\\s*(" + unitAlt + ")\\s+", "i")) ||
+    raw.match(/\s+-\s*(\d+)\s*$/);
+  if(qtyMatch){
+    qty = parseInt(qtyMatch[1], 10) || 1;
+    if(qtyMatch[2] && !/^x$/i.test(qtyMatch[2])) unit = String(qtyMatch[2]).toUpperCase();
+    name = (raw.slice(0, qtyMatch.index) + raw.slice(qtyMatch.index + qtyMatch[0].length)).trim();
+  }
+  // If unit appears without being captured (e.g. trailing unit only)
+  if(name){
+    var um = name.match(new RegExp("\\s+(" + unitAlt + ")$", "i"));
+    if(um){
+      unit = um[1].toUpperCase();
+      name = name.slice(0, um.index).trim();
+    }
+  }
+  var urg = extractUrgentFromName(name.toUpperCase());
+  var br = extractBrandFromName(urg.name);
+  out.name = br.name;
+  out.brand = br.brand;
+  out.qty = qty;
+  out.unit = unit || getDefaultUnit();
+  out.urgent = !!urg.urgent;
+  return out;
+}
+function itemNameHtml(item){
+  if(!item) return "";
+  var n = esc(item.name || "");
+  if(item.brand) n += ' <span class="item-brand">(' + esc(item.brand) + ')</span>';
+  return n;
+}
+function itemDisplayName(item){
+  if(!item) return "";
+  return (item.name || "") + (item.brand ? " (" + item.brand + ")" : "");
 }
 
 function normCust(s){ return String(s || "").replace(/\s+/g, " ").trim().toUpperCase(); }
@@ -2660,22 +3011,22 @@ function openOrderDetail(orderId){
 
   var pendingHtml = pendingItems.length ? pendingItems.map(function(item){
     let circleAction = 'onclick="handleCircleClick(\'' + esc(o.id) + '\', \'' + esc(item.id) + '\', this, event)"';
-    return '<div class="item-check-row' + ((item.urgent && !item.completed) ? ' urgent-row' : '') + '" id="row-' + esc(item.id) + '"><div class="item-left"><span class="circle-btn" ' + circleAction + '></span><div style="min-width:0"><div>' + esc(item.name) + urgentTag(item) + '</div>' + itemMetaHtml(item, o.id) + commentHtml(item) + '</div></div><span class="item-qty-tag">' + (item.qty || 1) + ' ' + esc(item.unit || 'PCS') + '</span></div>';
+    return '<div class="item-check-row' + ((item.urgent && !item.completed) ? ' urgent-row' : '') + '" id="row-' + esc(item.id) + '"><div class="item-left"><span class="circle-btn" ' + circleAction + '></span><div style="min-width:0"><div>' + itemNameHtml(item) + urgentTag(item) + '</div>' + itemMetaHtml(item, o.id) + commentHtml(item) + '</div></div><span class="item-qty-tag">' + (item.qty || 1) + ' ' + esc(item.unit || getDefaultUnit()) + '</span></div>';
   }).join('') : '<div style="padding:12px;color:#71809a;font-size:13px">No pending items</div>';
 
   var orderedHtml = orderedItems.length ? orderedItems.map(function(item){
     let circleAction = 'onclick="handleCircleClick(\'' + esc(o.id) + '\', \'' + esc(item.id) + '\', this, event)"';
-    return '<div class="item-check-row' + ((item.urgent && !item.completed) ? ' urgent-row' : '') + '" id="row-' + esc(item.id) + '" style="background:#fffdf5"><div class="item-left"><span class="circle-btn" style="border-color:#d69e2e;color:#d69e2e;font-size:10px;line-height:22px;text-align:center" ' + circleAction + '>📦</span><div style="min-width:0"><div>' + esc(item.name) + urgentTag(item) + '</div>' + itemMetaHtml(item, o.id) + commentHtml(item) + '</div></div><span class="item-qty-tag" style="color:#b7791f">' + (item.qty || 1) + ' ' + esc(item.unit || 'PCS') + '</span></div>';
+    return '<div class="item-check-row' + ((item.urgent && !item.completed) ? ' urgent-row' : '') + '" id="row-' + esc(item.id) + '" style="background:#fffdf5"><div class="item-left"><span class="circle-btn" style="border-color:#d69e2e;color:#d69e2e;font-size:10px;line-height:22px;text-align:center" ' + circleAction + '>📦</span><div style="min-width:0"><div>' + itemNameHtml(item) + urgentTag(item) + '</div>' + itemMetaHtml(item, o.id) + commentHtml(item) + '</div></div><span class="item-qty-tag" style="color:#b7791f">' + (item.qty || 1) + ' ' + esc(item.unit || getDefaultUnit()) + '</span></div>';
   }).join('') : '<div style="padding:12px;color:#71809a;font-size:13px">No ordered items</div>';
 
   var noStockHtml = noStockItems.length ? noStockItems.map(function(item){
-    return '<div class="item-check-row' + ((item.urgent && !item.completed) ? ' urgent-row' : '') + '" id="row-' + esc(item.id) + '"><div class="item-left"><span class="circle-btn" style="border-color:#e53e3e;color:#e53e3e;font-size:10px;line-height:22px;text-align:center" onclick="toggleNoStockItem(\'' + esc(o.id) + '\', \'' + esc(item.id) + '\')">×</span><div style="min-width:0"><div>' + esc(item.name) + urgentTag(item) + '</div>' + itemMetaHtml(item, o.id) + commentHtml(item) + '</div></div><span class="item-qty-tag">' + (item.qty || 1) + ' ' + esc(item.unit || 'PCS') + '</span></div>';
+    return '<div class="item-check-row' + ((item.urgent && !item.completed) ? ' urgent-row' : '') + '" id="row-' + esc(item.id) + '"><div class="item-left"><span class="circle-btn" style="border-color:#e53e3e;color:#e53e3e;font-size:10px;line-height:22px;text-align:center" onclick="toggleNoStockItem(\'' + esc(o.id) + '\', \'' + esc(item.id) + '\')">×</span><div style="min-width:0"><div>' + itemNameHtml(item) + urgentTag(item) + '</div>' + itemMetaHtml(item, o.id) + commentHtml(item) + '</div></div><span class="item-qty-tag">' + (item.qty || 1) + ' ' + esc(item.unit || getDefaultUnit()) + '</span></div>';
   }).join('') : '<div style="padding:12px;color:#71809a;font-size:13px">No items marked No Stock</div>';
 
   var completedHtml = completedItems.length ? completedItems.map(function(item){
     let circleAction = 'onclick="handleCircleClick(\'' + esc(o.id) + '\', \'' + esc(item.id) + '\', this, event)"';
     let pickedByText = item.pickedBy ? '<div class="item-picked-tag">Picked by ' + esc(item.pickedBy) + '</div>' : '';
-    return '<div class="item-check-row' + ((item.urgent && !item.completed) ? ' urgent-row' : '') + '" id="row-' + esc(item.id) + '"><div class="item-left"><span class="circle-btn checked" ' + circleAction + '>✓</span><div><div>' + esc(item.name) + urgentTag(item) + '</div>' + itemMetaHtml(item, o.id) + pickedByText + commentHtml(item) + '</div></div><span class="item-qty-tag">' + (item.qty || 1) + ' ' + esc(item.unit || 'PCS') + '</span></div>';
+    return '<div class="item-check-row' + ((item.urgent && !item.completed) ? ' urgent-row' : '') + '" id="row-' + esc(item.id) + '"><div class="item-left"><span class="circle-btn checked" ' + circleAction + '>✓</span><div><div>' + itemNameHtml(item) + urgentTag(item) + '</div>' + itemMetaHtml(item, o.id) + pickedByText + commentHtml(item) + '</div></div><span class="item-qty-tag">' + (item.qty || 1) + ' ' + esc(item.unit || getDefaultUnit()) + '</span></div>';
   }).join('') : '<div style="padding:12px;color:#71809a;font-size:13px">No completed items yet</div>';
 
   let adoptBtnHtml = o.adoptedBy ? 
@@ -2703,6 +3054,7 @@ function openOrderDetail(orderId){
           '<button class="btn secondary" style="margin:0;padding:6px 10px;width:auto;font-size:12px;color:#c53030;border-color:#c53030" onclick="markSelectedUrgent(\'' + esc(o.id) + '\')">🔴 Urgent</button>' +
           '<button class="btn secondary" style="margin:0;padding:6px 10px;width:auto;font-size:12px" onclick="openCommentModal(\'' + esc(o.id) + '\')">💬 Comment</button>' +
           '<button class="btn secondary" style="margin:0;padding:6px 10px;width:auto;font-size:12px" onclick="openEditSelectedItem(\'' + esc(o.id) + '\')">✏ Edit</button>' +
+          '<button class="btn secondary" style="margin:0;padding:6px 10px;width:auto;font-size:12px" onclick="askItemDoubtInChat(\'' + esc(o.id) + '\')">❓ Ask team</button>' +
         '</div>' +
         '<div id="deleteItemsActionHeader" style="display:none;gap:6px">' +
           '<button class="btn danger" style="margin:0;padding:6px 12px;width:auto;font-size:12px" onclick="confirmDeleteSelectedItems(\'' + esc(o.id) + '\')">🗑 Delete Selected (<span id="delSelCount">0</span>)</button>' +
@@ -3621,6 +3973,7 @@ function toggleOrderDetailMenu(e, orderId) {
     (canPackOrder() ? '<div class="menu-item" style="color:#1f8a3b" onclick="togglePacked(\'' + esc(orderId) + '\'); closeOrderDetailMenu();">' + (((current().orders.find(function(x){ return x && x.id === orderId; }) || {}).packed) ? '↩ Remove Packed Mark' : '📦 Mark as Packed') + '</div>' : '') +
     (selectedItemsSet.size > 0 ? '<div class="menu-item" onclick="openCommentModal(\'' + esc(orderId) + '\')">💬 Comment (' + selectedItemsSet.size + ')</div>' : '') +
     (selectedItemsSet.size === 1 ? '<div class="menu-item" onclick="openEditSelectedItem(\'' + esc(orderId) + '\'); closeOrderDetailMenu();">✏ Edit Item</div>' : '') +
+    (selectedItemsSet.size > 0 ? '<div class="menu-item" onclick="askItemDoubtInChat(\'' + esc(orderId) + '\')">❓ Ask team about item</div>' : '') +
     '<div class="menu-item" style="color:#ee5d50" onclick="startDeleteItemsMode(\'' + esc(orderId) + '\'); closeOrderDetailMenu();">🗑️ Delete Items</div>' +
     '<div class="menu-item" onclick="showDeletedItemsModal(\'' + esc(orderId) + '\'); closeOrderDetailMenu();">👁 Show Deleted Items</div>';
 
@@ -3804,13 +4157,15 @@ function addItemsToExistingOrderModal(orderId){
     let rows = Array.from(document.querySelectorAll("#modalItemBox .item-row"));
     let newItems = rows.map(r => {
       var extracted = extractUrgentFromName(r.querySelector(".item-name").value.trim().toUpperCase());
+      var br = extractBrandFromName(extracted.name);
       var meAdd = (typeof getCurrentMember === "function" && getCurrentMember()) || null;
       var whoAdd = (meAdd && meAdd.name) || data.currentUser || "Member";
       var item = {
         id: genId("ITM"),
-        name: extracted.name,
+        name: br.name,
+        brand: br.brand || r.dataset.brand || "",
         qty: Number(r.querySelector(".item-qty").value) || 1,
-        unit: (r.querySelector(".item-unit").value || "PCS").toUpperCase(),
+        unit: (r.querySelector(".item-unit").value || getDefaultUnit()).toUpperCase(),
         completed: false,
         ordered: false,
         isNew: true,
@@ -3849,17 +4204,17 @@ function parseAddItemsPaste(){
   // Skip a top customer/header line that has no quantity (same rule as new-order paste).
   if(lines.length){
     let first = lines[0];
-    let looksLikeQtyLine = /\s+(\d+)\s*(pcs|pc|pkt|items|box|set|nos|kg|x)?$/i.test(first) || /\s+[x×]\s*(\d+)$/i.test(first) || /\s+-\s*(\d+)$/.test(first);
+    let looksLikeQtyLine = new RegExp("\\s+(\\d+)\\s*(" + unitPatternSource() + "|x)?$", "i").test(first) || /\s+[x×]\s*(\d+)$/i.test(first) || /\s+-\s*(\d+)$/.test(first);
     if(!looksLikeQtyLine) lines = lines.slice(1);
   }
-  let added=0; lines.forEach(line=>{ let name=line,qty=1,unit='PCS';
-    let m=line.match(/\s+[x×]\s*(\d+)$/i) || line.match(/\s+(\d+)\s*(PCS|PC|PKT|ITEMS|BOX|SET|NOS|KG)?$/i);
-    if(m){ qty=parseInt(m[1],10)||1; if(m[2] && !/^x$/i.test(m[2])) unit=m[2].toUpperCase(); name=line.slice(0,m.index).trim(); }
-    if(name){
-      let u = extractUrgentFromName(name.toUpperCase());
+  let added=0; lines.forEach(function(line){
+    var p = parseItemLine(line);
+    if(p.name){
       const row=document.createElement('div'); row.className='item-row';
-      if(u.urgent) row.dataset.urgent='1';
-      row.innerHTML='<input class="item-name uppercase-input" placeholder="Item name" value="'+esc(u.name)+'"><input class="item-qty" type="text" inputmode="numeric" value="'+qty+'"><input class="item-unit uppercase-input" placeholder="Unit" value="'+esc(unit)+'"><button class="remove-item" type="button">×</button>';
+      if(p.urgent) row.dataset.urgent='1';
+      if(p.brand) row.dataset.brand=p.brand;
+      var nameShow = p.brand ? (p.name + ' (' + p.brand + ')') : p.name;
+      row.innerHTML='<input class="item-name uppercase-input" placeholder="Item name" value="'+esc(nameShow)+'"><input class="item-qty" type="text" inputmode="numeric" value="'+p.qty+'"><input class="item-unit uppercase-input" placeholder="Unit" value="'+esc(p.unit||getDefaultUnit())+'"><button class="remove-item" type="button">×</button>';
       box.appendChild(row); const remove=row.querySelector('.remove-item'); remove.onclick=()=>row.remove(); added++;
     }
   });
@@ -3872,7 +4227,7 @@ function addModalItemRow(focusNew){
   row.innerHTML = 
     '<input class="item-name uppercase-input" placeholder="Item name" autocomplete="off" enterkeyhint="next">' +
     '<input class="item-qty" type="text" inputmode="numeric" value="1" autocomplete="off" enterkeyhint="next">' +
-    '<input class="item-unit uppercase-input" placeholder="Unit" value="PCS" autocomplete="off" enterkeyhint="next">' +
+    '<input class="item-unit uppercase-input" placeholder="Unit" value="' + esc(getDefaultUnit()) + '" autocomplete="off" enterkeyhint="next">' +
     '<button class="remove-item" type="button">×</button>';
   box.appendChild(row);
 
@@ -3892,7 +4247,7 @@ function addModalItemRow(focusNew){
   });
 
   remove.addEventListener("click", function(){
-    if(box.querySelectorAll(".item-row").length === 1){ name.value = ""; qty.value = "1"; unit.value = "PCS"; name.focus(); return; }
+    if(box.querySelectorAll(".item-row").length === 1){ name.value = ""; qty.value = "1"; unit.value = getDefaultUnit(); name.focus(); return; }
     row.remove();
   });
 
@@ -4125,7 +4480,7 @@ function shareWhatsApp(orderId){
   if(!o) return;
   let items = (o.items || []).filter(Boolean);
   let line = function(x, extra){
-    return "- " + (x.name || "") + " - " + (x.qty || 1) + " " + (x.unit || "PCS") + (extra || "");
+    return "- " + itemDisplayName(x) + " - " + (x.qty || 1) + " " + (x.unit || getDefaultUnit()) + (extra || "");
   };
   let done = items.filter(x => x.completed);
   let nost = items.filter(x => x.noStock && !x.completed);
@@ -4337,7 +4692,7 @@ function parsePastedText() {
   // If first line is a customer/header (no trailing qty), put it in Customer field and do not add it as an item.
   if(lines.length){
     let first = lines[0];
-    let looksLikeQtyLine = /\s+(\d+)\s*(pcs|pc|pkt|items|box|set|nos|kg|x)?$/i.test(first) || /\s+[x×]\s*(\d+)$/i.test(first) || /\s+-\s*(\d+)$/.test(first);
+    let looksLikeQtyLine = new RegExp("\\s+(\\d+)\\s*(" + unitPatternSource() + "|x)?$", "i").test(first) || /\s+[x×]\s*(\d+)$/i.test(first) || /\s+-\s*(\d+)$/.test(first);
     let headerLike = /^(customer|cust|name|shop|order for|party)\s*[:\-]/i.test(first);
     let oc = document.getElementById("oc");
     let knownCust = false;
@@ -4356,30 +4711,10 @@ function parsePastedText() {
   const box = document.getElementById("orderItems");
   box.innerHTML = "";
 
-  lines.forEach(line => {
-    let qty = 1;
-    let unit = "PCS";
-    let name = line;
-
-    let qtyMatch =
-      line.match(/\s+(\d+)\s*(pcs|pc|pkt|items|box|set|nos|kg|x)$/i) ||
-      line.match(/\s+[x×]\s*(\d+)$/i) ||
-      line.match(/\s+-\s*(\d+)$/) ||
-      line.match(/^(\d+)\s*(pcs|pc|pkt|items|box|set|nos|kg|x)\s+/i) ||
-      // Common pasted format: "Chain kit SP 160 1" => name SP 160, quantity 1.
-      line.match(/\s+(\d+)$/);
-    if(qtyMatch) {
-      qty = parseInt(qtyMatch[1]) || 1;
-      if (qtyMatch[2] && qtyMatch[2].toLowerCase() !== "x") unit = qtyMatch[2].toUpperCase();
-      // Remove the matched quantity only at its exact position. String.replace() could
-      // remove an earlier identical substring (e.g. the ' 1' inside 'SP 160').
-      name = (line.slice(0, qtyMatch.index) + line.slice(qtyMatch.index + qtyMatch[0].length)).trim();
-    }
-
-    if(name) {
-      let u = extractUrgentFromName(name.toUpperCase());
-      // Store urgent flag temporarily on the row via data attribute; applied on save.
-      addOrderRowWithValues(u.name, qty, unit, false, u.urgent);
+  lines.forEach(function(line){
+    var p = parseItemLine(line);
+    if(p.name){
+      addOrderRowWithValues(p.name, p.qty, p.unit, false, p.urgent, p.brand);
     }
   });
 
@@ -4394,11 +4729,13 @@ function saveOrder(){
   const items = rows.map(function(row){
     var rawName = row.querySelector(".item-name").value.trim().toUpperCase();
     var extracted = extractUrgentFromName(rawName);
+    var br = extractBrandFromName(extracted.name);
     var item = {
       id: genId("ITM"),
-      name: extracted.name,
+      name: br.name,
+      brand: br.brand || row.dataset.brand || "",
       qty: Number(row.querySelector(".item-qty").value),
-      unit: row.querySelector(".item-unit").value.trim().toUpperCase() || "PCS",
+      unit: row.querySelector(".item-unit").value.trim().toUpperCase() || getDefaultUnit(),
       completed: false,
       ordered: false
     };
@@ -4452,17 +4789,22 @@ function saveOrder(){
 }
 
 function addOrderRow(focusNew){
-  addOrderRowWithValues("", 1, "PCS", focusNew);
+  addOrderRowWithValues("", 1, getDefaultUnit(), focusNew);
 }
 
-function addOrderRowWithValues(nameVal, qtyVal, unitVal, focusNew, isUrgent){
+function addOrderRowWithValues(nameVal, qtyVal, unitVal, focusNew, isUrgent, brandVal){
   const box = document.getElementById("orderItems"); if(!box) return;
   const row = document.createElement("div"); row.className = "item-row";
   if(isUrgent) row.dataset.urgent = "1";
+  if(brandVal) row.dataset.brand = String(brandVal).toUpperCase();
+  var nameShow = nameVal || "";
+  if(brandVal && nameShow && nameShow.indexOf("(" + brandVal + ")") === -1){
+    nameShow = nameShow + " (" + String(brandVal).toUpperCase() + ")";
+  }
   row.innerHTML = 
-    '<input class="item-name uppercase-input" value="' + esc(nameVal) + '" placeholder="Item name" autocomplete="off" enterkeyhint="next" oninput="saveOrderDraft()">' +
+    '<input class="item-name uppercase-input" value="' + esc(nameShow) + '" placeholder="Item name" autocomplete="off" enterkeyhint="next" oninput="saveOrderDraft()">' +
     '<input class="item-qty" type="text" inputmode="numeric" value="' + qtyVal + '" autocomplete="off" enterkeyhint="next" oninput="saveOrderDraft()">' +
-    '<input class="item-unit uppercase-input" value="' + esc(unitVal) + '" placeholder="Unit" autocomplete="off" enterkeyhint="next" oninput="saveOrderDraft()">' +
+    '<input class="item-unit uppercase-input" value="' + esc(unitVal || getDefaultUnit()) + '" placeholder="Unit" autocomplete="off" enterkeyhint="next" oninput="saveOrderDraft()">' +
     '<button class="remove-item" type="button">×</button>';
   box.appendChild(row);
   
@@ -4479,13 +4821,581 @@ function addOrderRowWithValues(nameVal, qtyVal, unitVal, focusNew, isUrgent){
   });
 
   remove.addEventListener("click", function(){
-    if(box.querySelectorAll(".item-row").length === 1){ name.value = ""; qty.value = "1"; unit.value = "PCS"; name.focus(); saveOrderDraft(); return; }
+    if(box.querySelectorAll(".item-row").length === 1){ name.value = ""; qty.value = "1"; unit.value = getDefaultUnit(); name.focus(); saveOrderDraft(); return; }
     row.remove();
     saveOrderDraft();
   });
   
   if(focusNew) { setTimeout(function(){ name.focus(); }, 60); }
 }
+
+/* ===== Team group chat (advanced + stable) ===== */
+var CHAT_CACHE = { list: [], map: {}, loaded: false, error: "", ref: null, bizId: "", stickBottom: true, renderTimer: null, unread: 0 };
+var CHAT_REPLY = null;
+var chatVoiceRec = null, chatVoiceChunks = [], chatVoiceStream = null, chatVoiceTimer = null, chatVoiceStart = 0;
+
+function chatReadKey(){
+  var b = current();
+  var me = getCurrentMember();
+  var mid = (me && me.id) || data.currentUser || "user";
+  return "CAVE_CHAT_READ_" + ((b && b.id) || "none") + "_" + mid;
+}
+function getChatLastRead(){
+  try { return Number(localStorage.getItem(chatReadKey()) || 0) || 0; } catch(e){ return 0; }
+}
+function markChatReadNow(){
+  var maxAt = Date.now();
+  try {
+    (CHAT_CACHE.list || []).forEach(function(m){ if(m && m.at && m.at > maxAt) maxAt = m.at; });
+  } catch(e){}
+  try { localStorage.setItem(chatReadKey(), String(maxAt)); } catch(e){}
+  CHAT_CACHE.unread = 0;
+  try { updateChatUnreadBadges(); } catch(e){}
+}
+function countChatUnread(){
+  var me = getCurrentMember();
+  var myName = (me && me.name) || data.currentUser || "";
+  var myId = (me && me.id) || "";
+  var last = getChatLastRead();
+  var n = 0;
+  (CHAT_CACHE.list || []).forEach(function(m){
+    if(!m || m.deleted) return;
+    if((m.at || 0) <= last) return;
+    // don't count own messages
+    if(String(m.by || "") === String(myName)) return;
+    if(myId && String(m.byId || "") === String(myId)) return;
+    n++;
+  });
+  CHAT_CACHE.unread = n;
+  return n;
+}
+function chatUnreadBadgeHtml(count){
+  count = Number(count) || 0;
+  if(count <= 0) return "";
+  var label = count > 99 ? "99+" : String(count);
+  return '<span class="chat-unread-badge">' + label + '</span>';
+}
+function updateChatUnreadBadges(){
+  var n = countChatUnread();
+  var badge = chatUnreadBadgeHtml(n);
+  var el = document.getElementById("homeChatUnread");
+  if(el) el.innerHTML = badge;
+  var tileBadge = document.getElementById("tileChatUnread");
+  if(tileBadge) tileBadge.innerHTML = badge;
+  var menuBadge = document.getElementById("menuChatUnread");
+  if(menuBadge) menuBadge.innerHTML = badge;
+  var sub = document.getElementById("chatTileSub");
+  if(sub){
+    sub.textContent = n > 0 ? (n + " unread message" + (n > 1 ? "s" : "")) : "Group text & voice for the team";
+  }
+  var stat = document.getElementById("homeChatUnreadStat");
+  if(stat) stat.textContent = String(n);
+}
+function chatQueueKey(){
+  var b = current();
+  return "CAVE_CHAT_Q_" + ((b && b.id) || "none");
+}
+function loadChatQueue(){
+  try { return JSON.parse(localStorage.getItem(chatQueueKey()) || "[]") || []; } catch(e){ return []; }
+}
+function saveChatQueue(q){
+  try { localStorage.setItem(chatQueueKey(), JSON.stringify(q || [])); } catch(e){}
+}
+function stopTeamChatListen(){
+  try { if(CHAT_CACHE.ref) CHAT_CACHE.ref.off(); } catch(e){}
+  CHAT_CACHE.ref = null;
+  stopChatVoice(true);
+}
+function mergeChatList(remoteList){
+  var map = {};
+  (remoteList || []).forEach(function(m){ if(m && m.id && !m.deleted) map[m.id] = m; });
+  // Keep optimistic local pending/failed messages not yet on server
+  (CHAT_CACHE.list || []).forEach(function(m){
+    if(!m || !m.id) return;
+    if((m._status === "pending" || m._status === "failed") && !map[m.id]) map[m.id] = m;
+  });
+  loadChatQueue().forEach(function(m){
+    if(m && m.id && !map[m.id]) map[m.id] = Object.assign({}, m, { _status: m._status || "pending" });
+  });
+  var list = Object.keys(map).map(function(k){ return map[k]; });
+  list.sort(function(a,c){ return (a.at||0) - (c.at||0); });
+  if(list.length > 200) list = list.slice(list.length - 200);
+  CHAT_CACHE.map = map;
+  CHAT_CACHE.list = list;
+}
+function listenTeamChat(){
+  var b = current();
+  if(!b) return;
+  if(!hasFB){
+    CHAT_CACHE.loaded = true;
+    CHAT_CACHE.error = "Offline / Firebase unavailable";
+    mergeChatList([]);
+    if(currentScreen === "teamChat") scheduleChatRender(true);
+    return;
+  }
+  if(CHAT_CACHE.ref && CHAT_CACHE.bizId === b.id) return;
+  stopTeamChatListen();
+  CHAT_CACHE.bizId = b.id;
+  CHAT_CACHE.loaded = false;
+  CHAT_CACHE.error = "";
+  CHAT_CACHE.ref = db.ref("teamChat/" + b.id).limitToLast(150);
+  CHAT_CACHE.ref.on("value", function(snap){
+    var val = snap.val() || {};
+    var list = Object.keys(val).map(function(k){
+      var m = val[k] || {};
+      m.id = m.id || k;
+      return m;
+    }).filter(function(m){ return m && !m.deleted; });
+    mergeChatList(list);
+    CHAT_CACHE.loaded = true;
+    CHAT_CACHE.error = "";
+    flushChatQueue();
+    if(currentScreen === "teamChat"){
+      markChatReadNow();
+      scheduleChatRender(false);
+    } else {
+      countChatUnread();
+      updateChatUnreadBadges();
+    }
+  }, function(err){
+    CHAT_CACHE.loaded = true;
+    CHAT_CACHE.error = (err && (err.message || err.code)) || "Cannot load chat";
+    if(currentScreen === "teamChat") scheduleChatRender(true);
+    else updateChatUnreadBadges();
+  });
+}
+function scheduleChatRender(forceBottom){
+  if(forceBottom) CHAT_CACHE.stickBottom = true;
+  if(CHAT_CACHE.renderTimer) clearTimeout(CHAT_CACHE.renderTimer);
+  CHAT_CACHE.renderTimer = setTimeout(function(){ renderTeamChatMessages(); }, 40);
+}
+function chatDayLabel(ts){
+  try {
+    var d = new Date(ts), now = new Date();
+    var a = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    var b = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    var diff = Math.round((b - a) / 86400000);
+    if(diff === 0) return "Today";
+    if(diff === 1) return "Yesterday";
+    return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: d.getFullYear() !== now.getFullYear() ? "numeric" : undefined });
+  } catch(e){ return ""; }
+}
+function chatPreviewText(m){
+  if(!m) return "";
+  if(m.type === "voice") return "🎤 Voice message";
+  if(m.type === "item_doubt") return "❓ " + (m.itemName || "Item doubt");
+  return String(m.text || "").slice(0, 80);
+}
+function leaveTeamChat(){
+  stopChatVoice(true);
+  CHAT_REPLY = null;
+  markChatReadNow();
+  var appRoot = document.getElementById("app");
+  if(appRoot) appRoot.classList.remove("team-chat-active");
+  pageHome(document.getElementById("nav-home"));
+}
+function pageTeamChat(){
+  orderEntryActive = false;
+  document.body.classList.remove("order-entry-active");
+  currentScreen = "teamChat";
+  try{ stopOrderPresence(); }catch(e){}
+  var appRoot = document.getElementById("app");
+  if(appRoot) appRoot.classList.add("team-chat-active");
+  document.querySelectorAll(".nav button").forEach(function(x){ x.classList.remove("active"); });
+  document.getElementById("header-area").innerHTML = "";
+  var teamCount = ((current() && current().team) || []).length;
+  listenTeamChat();
+  markChatReadNow();
+  CHAT_CACHE.stickBottom = true;
+  document.getElementById("page").innerHTML =
+    '<div class="team-chat-page">' +
+      '<div class="team-chat-head">' +
+        '<button class="back-btn" type="button" style="margin:0" onclick="leaveTeamChat()">← Back</button>' +
+        '<div class="chat-title"><b>Team Chat</b><span id="chatSubLine">' + teamCount + ' members · live</span></div>' +
+        '<button type="button" class="chat-icon-btn" title="Refresh" onclick="reloadTeamChat()">↻</button>' +
+      '</div>' +
+      '<div class="team-chat-msgs" id="teamChatMsgs"><div class="chat-empty"><div class="big">💬</div>Loading chat…</div></div>' +
+      '<div class="chat-composer-wrap">' +
+        '<div class="chat-reply-bar" id="chatReplyBar"><div style="flex:1;min-width:0"><b id="chatReplyBy"></b><span id="chatReplyTxt"></span></div><button type="button" class="chat-icon-btn" style="width:34px;height:34px;font-size:14px" onclick="clearChatReply()">✕</button></div>' +
+        '<div class="chat-rec-bar" id="chatRecBar"><span class="rec-dot"></span><span id="chatRecTimer">0:00</span><span style="flex:1">Recording… tap stop to send</span></div>' +
+        '<div class="chat-composer">' +
+          '<button type="button" class="chat-icon-btn" id="chatMicBtn" title="Voice message">🎤</button>' +
+          '<textarea id="chatTextInput" rows="1" placeholder="Message the team…" maxlength="800"></textarea>' +
+          '<button type="button" class="chat-send" id="chatSendBtn">➤</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  var input = document.getElementById("chatTextInput");
+  document.getElementById("chatSendBtn").onclick = function(){ sendTeamChatText(); };
+  document.getElementById("chatMicBtn").onclick = function(){ toggleChatVoice(); };
+  if(input){
+    input.addEventListener("keydown", function(e){
+      if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendTeamChatText(); }
+    });
+    input.addEventListener("input", function(){
+      input.style.height = "auto";
+      input.style.height = Math.min(110, input.scrollHeight) + "px";
+    });
+  }
+  var box = document.getElementById("teamChatMsgs");
+  if(box){
+    box.onscroll = function(){
+      var dist = box.scrollHeight - box.scrollTop - box.clientHeight;
+      CHAT_CACHE.stickBottom = dist < 80;
+    };
+  }
+  renderTeamChatMessages();
+  setTimeout(function(){ try{ input && input.focus(); }catch(e){} }, 120);
+}
+function reloadTeamChat(){
+  stopTeamChatListen();
+  CHAT_CACHE.bizId = "";
+  showToast("Refreshing chat…");
+  listenTeamChat();
+}
+function renderTeamChatMessages(){
+  var box = document.getElementById("teamChatMsgs");
+  if(!box || currentScreen !== "teamChat") return;
+  var me = getCurrentMember();
+  var myName = (me && me.name) || data.currentUser || "";
+  var list = CHAT_CACHE.list || [];
+  var sub = document.getElementById("chatSubLine");
+  if(sub){
+    if(CHAT_CACHE.error) sub.textContent = "⚠️ " + CHAT_CACHE.error;
+    else if(!CHAT_CACHE.loaded) sub.textContent = "Connecting…";
+    else sub.textContent = ((current() && current().team) || []).length + " members · " + list.length + " messages";
+  }
+  if(!list.length){
+    box.innerHTML = '<div class="chat-empty"><div class="big">💬</div><b>' + (CHAT_CACHE.loaded ? "No messages yet" : "Loading chat…") + '</b><div style="margin-top:6px;font-size:13px">' + (CHAT_CACHE.error ? esc(CHAT_CACHE.error) : "Send a text or voice note to the team") + '</div></div>';
+    return;
+  }
+  var nearBottom = CHAT_CACHE.stickBottom;
+  var html = "";
+  var lastDay = "";
+  list.forEach(function(m){
+    if(!m || m.deleted) return;
+    var day = chatDayLabel(m.at || 0);
+    if(day && day !== lastDay){
+      lastDay = day;
+      html += '<div class="chat-day">' + esc(day) + '</div>';
+    }
+    var mine = String(m.by || "") === String(myName) || String(m.byId || "") === String((me && me.id) || "");
+    var t = "";
+    try { t = new Date(m.at || 0).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch(e){}
+    var statusCls = m._status === "pending" ? " pending" : (m._status === "failed" ? " failed" : "");
+    var ticks = mine ? ('<span class="chat-ticks">' + (m._status === "pending" ? "◌" : (m._status === "failed" ? "!" : "✓")) + '</span>') : "";
+    var replyHtml = "";
+    if(m.replyTo){
+      replyHtml = '<div class="chat-reply-preview"><b>' + esc(m.replyTo.by || "") + '</b><div>' + esc(m.replyTo.text || "") + '</div></div>';
+    }
+    var body = "";
+    if(m.type === "voice" && m.audio){
+      body = '<audio controls preload="none" src="' + String(m.audio).replace(/"/g, "&quot;") + '" style="width:min(230px,72vw);margin-top:2px"></audio>';
+    } else {
+      body = esc(m.text || "").replace(/\n/g, "<br>");
+    }
+    var doubt = "";
+    if(m.type === "item_doubt" || m.itemName){
+      doubt = '<div class="chat-doubt"><b>❓ Item doubt</b><div style="margin-top:2px">' + esc(m.itemName || "") + (m.customer ? " · " + esc(m.customer) : "") + '</div>' +
+        (m.orderId ? '<button class="btn secondary" style="margin:8px 0 0;padding:6px 10px;width:auto;font-size:11px" onclick="event.stopPropagation(); openOrderDetail(\'' + esc(m.orderId) + '\')">Open order</button>' : '') + '</div>';
+    }
+    html += '<div class="chat-bubble ' + (mine ? "me" : "them") + statusCls + '" data-mid="' + esc(m.id) + '" oncontextmenu="return false;">' +
+      (mine ? "" : '<div class="chat-meta">' + esc(m.by || "Member") + '</div>') +
+      replyHtml + body + doubt +
+      '<div class="chat-time">' + esc(t) + ticks + '</div></div>';
+  });
+  box.innerHTML = html;
+  // Long-press actions
+  Array.prototype.forEach.call(box.querySelectorAll(".chat-bubble"), function(el){
+    var mid = el.getAttribute("data-mid");
+    var pressTimer = null, moved = false;
+    function start(){ moved = false; pressTimer = setTimeout(function(){ if(!moved) openChatMsgMenu(mid); }, 480); }
+    function cancel(){ if(pressTimer) clearTimeout(pressTimer); pressTimer = null; }
+    el.addEventListener("touchstart", start, { passive: true });
+    el.addEventListener("touchmove", function(){ moved = true; cancel(); }, { passive: true });
+    el.addEventListener("touchend", cancel);
+    el.addEventListener("mousedown", start);
+    el.addEventListener("mouseup", cancel);
+    el.addEventListener("mouseleave", cancel);
+  });
+  if(nearBottom){
+    try { box.scrollTop = box.scrollHeight; } catch(e){}
+  }
+}
+function openChatMsgMenu(msgId){
+  var m = (CHAT_CACHE.map && CHAT_CACHE.map[msgId]) || (CHAT_CACHE.list || []).find(function(x){ return x && x.id === msgId; });
+  if(!m) return;
+  vibrate(30);
+  var me = getCurrentMember();
+  var mine = String(m.by || "") === String((me && me.name) || data.currentUser || "") || String(m.byId || "") === String((me && me.id) || "");
+  var canDelete = mine || canPackOrder();
+  var sheet = document.createElement("div");
+  sheet.className = "chat-menu-sheet";
+  sheet.onclick = function(){ sheet.remove(); };
+  var btns = "";
+  btns += '<button type="button" id="cmReply">↩ Reply</button>';
+  if(m.text) btns += '<button type="button" id="cmCopy">📋 Copy</button>';
+  if(m._status === "failed") btns += '<button type="button" id="cmRetry">↻ Retry send</button>';
+  if(m.orderId) btns += '<button type="button" id="cmOrder">📋 Open order</button>';
+  if(canDelete) btns += '<button type="button" id="cmDel" style="color:#e53e3e">🗑 Delete</button>';
+  btns += '<button type="button" id="cmClose">Cancel</button>';
+  sheet.innerHTML = '<div class="sheet" onclick="event.stopPropagation()">' + btns + '</div>';
+  document.body.appendChild(sheet);
+  var byId = function(id, fn){ var el = document.getElementById(id); if(el) el.onclick = function(){ sheet.remove(); fn(); }; };
+  byId("cmReply", function(){ setChatReply(m); });
+  byId("cmCopy", function(){ try { navigator.clipboard.writeText(m.text || ""); showToast("Copied"); } catch(e){} });
+  byId("cmRetry", function(){ retryChatMsg(m.id); });
+  byId("cmOrder", function(){ openOrderDetail(m.orderId); });
+  byId("cmDel", function(){ deleteChatMsg(m.id); });
+  byId("cmClose", function(){});
+}
+function setChatReply(m){
+  CHAT_REPLY = { id: m.id, by: m.by || "", text: chatPreviewText(m) };
+  var bar = document.getElementById("chatReplyBar");
+  if(bar){
+    bar.classList.add("show");
+    var by = document.getElementById("chatReplyBy");
+    var tx = document.getElementById("chatReplyTxt");
+    if(by) by.textContent = "Reply to " + (m.by || "message");
+    if(tx) tx.textContent = CHAT_REPLY.text;
+  }
+  try { document.getElementById("chatTextInput").focus(); } catch(e){}
+}
+function clearChatReply(){
+  CHAT_REPLY = null;
+  var bar = document.getElementById("chatReplyBar");
+  if(bar) bar.classList.remove("show");
+}
+function deleteChatMsg(msgId){
+  var b = current();
+  if(!b || !msgId) return;
+  confirmAction("Delete message?", "This removes the message for everyone.", function(){
+    if(hasFB){
+      try {
+        db.ref("teamChat/" + b.id + "/" + msgId).update({ deleted: true, deletedAt: Date.now(), text: "", audio: null });
+      } catch(e){ showToast("Delete failed"); return; }
+    }
+    CHAT_CACHE.list = (CHAT_CACHE.list || []).filter(function(x){ return x && x.id !== msgId; });
+    if(CHAT_CACHE.map) delete CHAT_CACHE.map[msgId];
+    scheduleChatRender(false);
+  });
+}
+function pushTeamChatMsg(payload){
+  var b = current();
+  if(!b) return;
+  var me = getCurrentMember();
+  var msg = Object.assign({
+    id: genId("CHAT"),
+    by: (me && me.name) || data.currentUser || "Member",
+    byId: (me && me.id) || "",
+    at: Date.now(),
+    _status: "pending"
+  }, payload || {});
+  if(CHAT_REPLY){
+    msg.replyTo = { id: CHAT_REPLY.id, by: CHAT_REPLY.by, text: CHAT_REPLY.text };
+    clearChatReply();
+  }
+  // Optimistic local insert
+  if(!CHAT_CACHE.map) CHAT_CACHE.map = {};
+  CHAT_CACHE.map[msg.id] = msg;
+  CHAT_CACHE.list = (CHAT_CACHE.list || []).concat([msg]);
+  CHAT_CACHE.stickBottom = true;
+  scheduleChatRender(true);
+  commitChatMsg(msg);
+}
+function commitChatMsg(msg){
+  var b = current();
+  if(!b || !msg) return;
+  if(!hasFB || !navigator.onLine){
+    msg._status = "pending";
+    var q = loadChatQueue().filter(function(x){ return x && x.id !== msg.id; });
+    q.push(msg);
+    saveChatQueue(q);
+    showToast("Saved offline — will send when online");
+    scheduleChatRender(false);
+    return;
+  }
+  var clean = Object.assign({}, msg);
+  delete clean._status;
+  // Strip huge fields safety
+  if(clean.audio && String(clean.audio).length > 350000){
+    showToast("Voice file too large");
+    msg._status = "failed";
+    scheduleChatRender(false);
+    return;
+  }
+  try {
+    db.ref("teamChat/" + b.id + "/" + msg.id).set(clean, function(err){
+      if(err){
+        msg._status = "failed";
+        var q = loadChatQueue().filter(function(x){ return x && x.id !== msg.id; });
+        q.push(msg);
+        saveChatQueue(q);
+        showToast("Send failed — long-press to retry");
+        scheduleChatRender(false);
+        return;
+      }
+      msg._status = "sent";
+      var q2 = loadChatQueue().filter(function(x){ return x && x.id !== msg.id; });
+      saveChatQueue(q2);
+      scheduleChatRender(false);
+    });
+  } catch(e){
+    msg._status = "failed";
+    scheduleChatRender(false);
+    showToast("Could not send message");
+  }
+}
+function retryChatMsg(msgId){
+  var m = (CHAT_CACHE.map && CHAT_CACHE.map[msgId]) || (CHAT_CACHE.list || []).find(function(x){ return x && x.id === msgId; });
+  if(!m) return;
+  m._status = "pending";
+  scheduleChatRender(false);
+  commitChatMsg(m);
+}
+function flushChatQueue(){
+  if(!hasFB || !navigator.onLine) return;
+  var q = loadChatQueue();
+  if(!q.length) return;
+  saveChatQueue([]);
+  q.forEach(function(m){
+    if(!m || !m.id) return;
+    m._status = "pending";
+    if(CHAT_CACHE.map) CHAT_CACHE.map[m.id] = m;
+    commitChatMsg(m);
+  });
+}
+function sendTeamChatText(){
+  var input = document.getElementById("chatTextInput");
+  var text = (input && input.value || "").trim();
+  if(!text) return;
+  if(input){
+    input.value = "";
+    input.style.height = "auto";
+  }
+  pushTeamChatMsg({ type: "text", text: text });
+  vibrate(15);
+}
+function stopChatVoice(cancel){
+  if(chatVoiceTimer){ clearInterval(chatVoiceTimer); chatVoiceTimer = null; }
+  var bar = document.getElementById("chatRecBar");
+  if(bar) bar.classList.remove("show");
+  var btn = document.getElementById("chatMicBtn");
+  if(btn){ btn.classList.remove("rec"); btn.textContent = "🎤"; }
+  if(chatVoiceRec){
+    try {
+      if(cancel) chatVoiceRec.ondataavailable = null;
+      if(chatVoiceRec.state === "recording") chatVoiceRec.stop();
+    } catch(e){}
+  }
+  chatVoiceRec = null;
+  if(chatVoiceStream){
+    try { chatVoiceStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+    chatVoiceStream = null;
+  }
+}
+function toggleChatVoice(){
+  if(chatVoiceRec){
+    try { chatVoiceRec.stop(); } catch(e){}
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    showToast("Voice not supported on this phone");
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+    chatVoiceStream = stream;
+    chatVoiceChunks = [];
+    chatVoiceStart = Date.now();
+    var mime = "";
+    try {
+      if(window.MediaRecorder && MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) mime = "audio/webm;codecs=opus";
+      else if(window.MediaRecorder && MediaRecorder.isTypeSupported("audio/webm")) mime = "audio/webm";
+      else if(window.MediaRecorder && MediaRecorder.isTypeSupported("audio/mp4")) mime = "audio/mp4";
+    } catch(e){}
+    try {
+      chatVoiceRec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+    } catch(e){
+      stopChatVoice(true);
+      showToast("Recorder not available");
+      return;
+    }
+    chatVoiceRec.ondataavailable = function(e){ if(e.data && e.data.size) chatVoiceChunks.push(e.data); };
+    chatVoiceRec.onerror = function(){ stopChatVoice(true); showToast("Recording error"); };
+    chatVoiceRec.onstop = function(){
+      var btn = document.getElementById("chatMicBtn");
+      if(btn){ btn.classList.remove("rec"); btn.textContent = "🎤"; }
+      var bar = document.getElementById("chatRecBar");
+      if(bar) bar.classList.remove("show");
+      if(chatVoiceTimer){ clearInterval(chatVoiceTimer); chatVoiceTimer = null; }
+      try { stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){}
+      chatVoiceStream = null;
+      chatVoiceRec = null;
+      var blob = new Blob(chatVoiceChunks, { type: (chatVoiceChunks[0] && chatVoiceChunks[0].type) || mime || "audio/webm" });
+      if(!blob.size){ showToast("Empty recording"); return; }
+      if(blob.size > 280000){ showToast("Voice too long — keep under ~12 sec"); return; }
+      var reader = new FileReader();
+      reader.onload = function(){
+        pushTeamChatMsg({ type: "voice", text: "Voice message", audio: String(reader.result || "") });
+      };
+      reader.onerror = function(){ showToast("Could not process voice"); };
+      reader.readAsDataURL(blob);
+    };
+    chatVoiceRec.start(250);
+    var btn = document.getElementById("chatMicBtn");
+    if(btn){ btn.classList.add("rec"); btn.textContent = "⏹"; }
+    var bar = document.getElementById("chatRecBar");
+    if(bar) bar.classList.add("show");
+    var timerEl = document.getElementById("chatRecTimer");
+    chatVoiceTimer = setInterval(function(){
+      var sec = Math.floor((Date.now() - chatVoiceStart) / 1000);
+      if(timerEl) timerEl.textContent = Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+      if(sec >= 12 && chatVoiceRec && chatVoiceRec.state === "recording"){
+        try { chatVoiceRec.stop(); } catch(e){}
+      }
+    }, 250);
+  }).catch(function(){ showToast("Microphone permission needed"); });
+}
+function askItemDoubtInChat(orderId){
+  closeOrderDetailMenu();
+  var b = current(), o = b && b.orders.find(function(x){ return x && x.id === orderId; });
+  if(!o) return;
+  var items = (o.items || []).filter(function(it){ return it && selectedItemsSet.has(it.id); });
+  if(!items.length){ showToast("Select an item first (press and hold)"); return; }
+  var item = items[0];
+  var modal = document.createElement("div");
+  modal.className = "modal-overlay";
+  modal.innerHTML =
+    '<div class="modal">' +
+      '<h3 style="margin-bottom:8px">Ask team about item</h3>' +
+      '<p class="muted small" style="margin-bottom:8px"><b>' + esc(item.name || "") + '</b> · ' + esc(String(item.qty || 1)) + ' ' + esc(item.unit || "PCS") +
+        '<br>Customer: ' + esc((o.customer && o.customer !== "undefined") ? o.customer : "Order") + '</p>' +
+      '<textarea id="doubtText" rows="3" maxlength="300" placeholder="What is your doubt? e.g. wrong size, price, stock?" style="margin:4px 0 12px;font-size:15px"></textarea>' +
+      '<div style="display:flex;gap:10px">' +
+        '<button class="btn secondary" style="margin:0;flex:1" onclick="this.closest(\'.modal-overlay\').remove()">Cancel</button>' +
+        '<button class="btn" style="margin:0;flex:1" id="sendDoubtBtn">Send to chat</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(modal);
+  setTimeout(function(){ try{ document.getElementById("doubtText").focus(); }catch(e){} }, 60);
+  document.getElementById("sendDoubtBtn").onclick = function(){
+    var text = (document.getElementById("doubtText").value || "").trim();
+    if(!text){ alert("Please write your doubt"); return; }
+    pushTeamChatMsg({
+      type: "item_doubt",
+      text: text,
+      orderId: orderId,
+      itemId: item.id,
+      itemName: item.name || "",
+      customer: (o.customer && o.customer !== "undefined") ? o.customer : ""
+    });
+    modal.remove();
+    selectedItemsSet.clear();
+    showToast("Doubt sent to team chat");
+    pageTeamChat();
+  };
+}
+window.addEventListener("online", function(){ try { flushChatQueue(); } catch(e){} });
 
 function pageTeam(btn){
   orderEntryActive = false;
@@ -4551,16 +5461,18 @@ function showTeamMemberOptionsModal(memberId){
   }
 
   let canPromote = canPackOrder() && !isAdminMember(member) && !isOwnerMember(member);
+  let canDemote = canPackOrder() && isAdminMember(member) && !isOwnerMember(member);
   let canRemove = canRemoveMember(member);
   let ownerLocked = isOwnerMember(member);
 
   let actionsHtml = "";
   if(ownerLocked){
-    actionsHtml = '<p class="muted small" style="margin:0 0 12px">👑 Owner cannot be removed by anyone.</p>';
+    actionsHtml = '<p class="muted small" style="margin:0 0 12px">👑 Owner cannot be removed or demoted by anyone.</p>';
   } else {
     if(canPromote) actionsHtml += '<button class="btn secondary" style="margin-top:0" id="makeAdminBtn">⭐ Make Admin</button>';
+    if(canDemote) actionsHtml += '<button class="btn secondary" style="margin-top:8px;color:#b7791f;border-color:#d69e2e" id="removeAdminBtn">↩ Remove Admin</button>';
     if(canRemove) actionsHtml += '<button class="btn danger" style="margin-top:8px" id="removeTeamBtn">🗑 Remove Team Member</button>';
-    if(!canPromote && !canRemove){
+    if(!canPromote && !canDemote && !canRemove){
       actionsHtml = '<p class="muted small" style="margin:0 0 12px">You do not have permission to change this member.</p>';
     }
   }
@@ -4579,6 +5491,9 @@ function showTeamMemberOptionsModal(memberId){
   if(document.getElementById("makeAdminBtn")){
     document.getElementById("makeAdminBtn").onclick = () => { modal.remove(); makeAdmin(memberId); };
   }
+  if(document.getElementById("removeAdminBtn")){
+    document.getElementById("removeAdminBtn").onclick = () => { modal.remove(); removeAdmin(memberId); };
+  }
   if(document.getElementById("removeTeamBtn")){
     document.getElementById("removeTeamBtn").onclick = () => { modal.remove(); removeTeam(memberId); };
   }
@@ -4595,6 +5510,24 @@ function makeAdmin(memberId){
       member.isAdmin = true;
       member.role = "Administrator";
       save();
+      pageTeam(document.getElementById("nav-team"));
+    }
+  });
+}
+
+function removeAdmin(memberId){
+  if(!canPackOrder()){ showToast("Only the Owner or an Admin can change roles"); return; }
+  let target = current().team.find(x => x && x.id === memberId);
+  if(!target || isOwnerMember(target)){ showToast("Owner role cannot be removed"); return; }
+  if(!isAdminMember(target)){ showToast("This member is not an Admin"); return; }
+  confirmAction("Remove Admin?", "Demote " + (target.name || "this member") + " back to a normal Member?", function(){
+    let b = current();
+    let member = b.team.find(x => x && x.id === memberId);
+    if(member) {
+      member.isAdmin = false;
+      member.role = "Member";
+      save();
+      showToast((member.name || "Member") + " is no longer Admin");
       pageTeam(document.getElementById("nav-team"));
     }
   });
