@@ -1014,6 +1014,53 @@ function showToast(msg) {
   setTimeout(() => toast.remove(), 3500);
 }
 
+/** Reliable clipboard copy — works in WebView / HTTP / older Android */
+function copyTextReliable(text, okMsg){
+  text = String(text == null ? "" : text);
+  if(!text){ showToast("Nothing to copy"); return false; }
+
+  function fallback(){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0;width:1px;height:1px;";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  // Prefer async clipboard when available (HTTPS / secure WebView)
+  if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+    try {
+      var p = navigator.clipboard.writeText(text);
+      if(p && typeof p.then === "function"){
+        p.then(function(){
+          showToast(okMsg || "Copied");
+        }).catch(function(){
+          if(fallback()) showToast(okMsg || "Copied");
+          else showToast("Copy failed — long-press text to copy");
+        });
+        return true;
+      }
+      showToast(okMsg || "Copied");
+      return true;
+    } catch(e){}
+  }
+  if(fallback()){
+    showToast(okMsg || "Copied");
+    return true;
+  }
+  showToast("Copy failed on this device");
+  return false;
+}
+
 function save(){
   if(data.currentBusiness){
     let sb = current();
@@ -1397,9 +1444,8 @@ function waToggle(id, on){
 function shareBusinessId(){
   var b = current(); if(!b) return;
   var txt = "Join our CAVE business\nName: " + (b.name || "") + "\nBusiness ID: " + b.id + "\n\nOpen CAVE app → Join with this ID.";
-  try { navigator.clipboard.writeText(txt); } catch(e){}
+  copyTextReliable(txt, "Business ID copied");
   try { window.location.href = "whatsapp://send?text=" + encodeURIComponent(txt); } catch(e){}
-  showToast("Business ID ready to share");
 }
 function exportCaveBackup(){
   try {
@@ -1725,8 +1771,7 @@ function confirmExitBusiness(){
 
 function copyBusinessID(id){
   vibrate(20);
-  navigator.clipboard.writeText(id);
-  alert("Business ID copied: " + id);
+  copyTextReliable(String(id || ""), "Business ID copied");
 }
 
 function editBusinessProfile(){
@@ -1988,7 +2033,7 @@ function ensureDailyPendingOrders(){
     const exists=b.orders.some(x=>x && x.rolloverSourceId===order.id && x.rolloverDate===today);
     if(exists){order.lastRolloverDate=today;changed=true;return;}
     const now=new Date();
-    const newOrder={id:'ROL_'+_h(order.id+'|'+today),customer:order.customer,items:items.map(it=>({id:'ITM_'+_h(order.id+'|'+today+'|'+it.id),originItemId:it.originItemId||it.id,name:it.name,qty:it.qty||1,unit:it.unit||'PCS',completed:false,ordered:false,noStock:false,rolloverFromOrderId:order.id})),deletedItems:[],notes:'AUTO-CARRIED PENDING & ORDERED ITEMS FROM '+(order.dateOnly||order.isoDate||''),orderBy:order.orderBy||'CAVE SYSTEM',pickerName:'',adoptedBy:'',closedManually:false,unseenCount:items.length,time:now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),dateOnly:now.toLocaleDateString([], {day:'2-digit',month:'short',year:'numeric'}),isoDate:today,date:now.toLocaleString(),rolloverSourceId:order.id,rolloverDate:today};
+    const newOrder={id:'ROL_'+_h(order.id+'|'+today),customer:order.customer,items:items.map(it=>({id:'ITM_'+_h(order.id+'|'+today+'|'+it.id),originItemId:it.originItemId||it.id,name:it.name,brand:it.brand||'',qty:it.qty||1,unit:it.unit||getDefaultUnit(),completed:false,ordered:false,noStock:false,rolloverFromOrderId:order.id})),deletedItems:[],notes:'AUTO-CARRIED PENDING & ORDERED ITEMS FROM '+(order.dateOnly||order.isoDate||''),orderBy:order.orderBy||'CAVE SYSTEM',pickerName:'',adoptedBy:'',closedManually:false,unseenCount:items.length,time:now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),dateOnly:now.toLocaleDateString([], {day:'2-digit',month:'short',year:'numeric'}),isoDate:today,date:now.toLocaleString(),rolloverSourceId:order.id,rolloverDate:today};
     b.orders.push(newOrder); order.lastRolloverDate=today; changed=true;
   });
   if(changed) save(); return changed;
@@ -2177,7 +2222,7 @@ function showTodaysSummaryModal() {
     pendingCusts.forEach(c => {
       pendingHtml += '<div style="margin-bottom:8px"><b>' + esc(c) + '</b>';
       custPendingMap[c].forEach(i => {
-        pendingHtml += '<div style="padding-left:8px;font-size:13px;color:#4a5568">- ' + esc(i.name) + ' - ' + i.qty + '</div>';
+        pendingHtml += '<div style="padding-left:8px;font-size:13px;color:#4a5568">- ' + esc(itemDisplayName(i)) + ' - ' + i.qty + ' ' + esc(i.unit || getDefaultUnit()) + '</div>';
       });
       pendingHtml += '</div>';
     });
@@ -2190,7 +2235,7 @@ function showTodaysSummaryModal() {
     orderedCusts.forEach(c => {
       orderedHtml += '<div style="margin-bottom:8px"><b style="color:#b7791f">' + esc(c) + '</b>';
       custOrderedMap[c].forEach(i => {
-        orderedHtml += '<div style="padding-left:8px;font-size:13px;color:#744210">- ' + esc(i.name) + ' - ' + i.qty + '</div>';
+        orderedHtml += '<div style="padding-left:8px;font-size:13px;color:#744210">- ' + esc(itemDisplayName(i)) + ' - ' + i.qty + ' ' + esc(i.unit || getDefaultUnit()) + '</div>';
       });
       orderedHtml += '</div>';
     });
@@ -2204,7 +2249,7 @@ function showTodaysSummaryModal() {
     pendingCusts.forEach(c => {
       textLines.push(c.toLowerCase());
       custPendingMap[c].forEach(i => {
-        textLines.push("- " + i.name.toLowerCase() + " -" + i.qty);
+        textLines.push("- " + itemDisplayName(i).toLowerCase() + " - " + i.qty + " " + String(i.unit || getDefaultUnit()).toLowerCase());
       });
       textLines.push("");
     });
@@ -2215,7 +2260,7 @@ function showTodaysSummaryModal() {
     orderedCusts.forEach(c => {
       textLines.push(c.toLowerCase());
       custOrderedMap[c].forEach(i => {
-        textLines.push("- " + i.name.toLowerCase() + " -" + i.qty);
+        textLines.push("- " + itemDisplayName(i).toLowerCase() + " - " + i.qty + " " + String(i.unit || getDefaultUnit()).toLowerCase());
       });
       textLines.push("");
     });
@@ -2243,8 +2288,7 @@ function showTodaysSummaryModal() {
 
   document.getElementById("copySummaryBtn").onclick = function(){
     vibrate(20);
-    navigator.clipboard.writeText(fullShareText);
-    showToast("Summary copied to clipboard!");
+    copyTextReliable(fullShareText, "Summary copied");
   };
 
   document.getElementById("shareSummaryBtn").onclick = function(){
@@ -2464,15 +2508,29 @@ function parseItemLine(line){
   out.urgent = !!urg.urgent;
   return out;
 }
+function resolveItemBrand(item){
+  if(!item) return { name: "", brand: "" };
+  var brand = String(item.brand || "").trim().toUpperCase();
+  var name = String(item.name || "").trim();
+  if(brand) return { name: name, brand: brand };
+  // Fallback: detect brand from name using catalog (older items / paste leftovers)
+  try {
+    var br = extractBrandFromName(name);
+    if(br.brand) return { name: br.name || name, brand: br.brand };
+  } catch(e){}
+  return { name: name, brand: "" };
+}
 function itemNameHtml(item){
   if(!item) return "";
-  var n = esc(item.name || "");
-  if(item.brand) n += ' <span class="item-brand">(' + esc(item.brand) + ')</span>';
+  var r = resolveItemBrand(item);
+  var n = esc(r.name || "");
+  if(r.brand) n += ' <span class="item-brand">(' + esc(r.brand) + ')</span>';
   return n;
 }
 function itemDisplayName(item){
   if(!item) return "";
-  return (item.name || "") + (item.brand ? " (" + item.brand + ")" : "");
+  var r = resolveItemBrand(item);
+  return (r.name || "") + (r.brand ? " (" + r.brand + ")" : "");
 }
 
 function normCust(s){ return String(s || "").replace(/\s+/g, " ").trim().toUpperCase(); }
@@ -2554,7 +2612,8 @@ function searchHitsHtml(o, q){
   var html = '<div class="search-hits">' + shown.map(function(i){
     var ic = i.completed ? "\u2705" : (i.noStock ? "\uD83D\uDEAB" : (i.ordered ? "\uD83D\uDCE6" : "\u23F3"));
     var cm = i.comment ? '<div class="item-comment">' + hlText(i.comment, q) + '</div>' : '';
-    return '<div class="search-hit"><div class="hit-name">' + ic + ' ' + hlText(i.name, q) + cm + '</div><div class="hit-qty">' + (i.qty || 1) + ' ' + esc(i.unit || "PCS") + '</div></div>';
+    var brandBit = i.brand ? ' <span class="item-brand">(' + hlText(i.brand, q) + ')</span>' : '';
+    return '<div class="search-hit"><div class="hit-name">' + ic + ' ' + hlText(i.name, q) + brandBit + cm + '</div><div class="hit-qty">' + (i.qty || 1) + ' ' + esc(i.unit || getDefaultUnit()) + '</div></div>';
   }).join("");
   if(hits.length > shown.length) html += '<div class="search-more">+' + (hits.length - shown.length) + ' more matching items</div>';
   return html + '</div>';
@@ -3202,8 +3261,8 @@ function actSummaryText(){
 }
 function actShareSummary(){
   var txt = actSummaryText();
-  try { navigator.clipboard.writeText(txt); } catch(e){}
-  window.location.href = "whatsapp://send?text=" + encodeURIComponent(txt);
+  copyTextReliable(txt, "Summary copied");
+  try { window.location.href = "whatsapp://send?text=" + encodeURIComponent(txt); } catch(e){}
 }
 function renderActivityPage(){
   var el = document.getElementById("actBody"); if(!el || currentScreen !== "activity") return;
@@ -3586,8 +3645,8 @@ function recvShareCurrent(){
   recvShareDayText();
 }
 function recvShareText(txt){
-  try { navigator.clipboard.writeText(txt); } catch(e){}
-  window.location.href = "whatsapp://send?text=" + encodeURIComponent(txt);
+  copyTextReliable(txt, "Copied");
+  try { window.location.href = "whatsapp://send?text=" + encodeURIComponent(txt); } catch(e){}
 }
 function recvShareDayText(){
   var day = recvList().filter(function(r){ return r && r.date === recvState.date; }).sort(function(a, c){ return (a.createdAt || 0) - (c.createdAt || 0); });
@@ -4048,7 +4107,7 @@ function showDeletedItemsModal(orderId) {
 
   let listHtml = deletedList.length ? deletedList.map((item) => {
     return '<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #edf2f7;font-size:13px">' +
-      '<div><b>' + esc(item.name || "") + '</b> (' + (item.qty || 1) + ' ' + esc(item.unit||"PCS") + ')<div class="muted small">' + esc(item.deletedAt||"") + '</div></div>' +
+      '<div><b>' + esc(itemDisplayName(item)) + '</b> (' + (item.qty || 1) + ' ' + esc(item.unit||getDefaultUnit()) + ')<div class="muted small">' + esc(item.deletedAt||"") + '</div></div>' +
       '<button class="btn secondary" style="margin:0;padding:4px 8px;width:auto;font-size:11px" onclick="restoreDeletedItem(\'' + esc(orderId) + '\', \'' + esc(item.id) + '\')">↩ Restore</button>' +
     '</div>';
   }).join('') : '<div class="muted small">No deleted items found for this order.</div>';
@@ -4387,11 +4446,11 @@ function copySelectedItems(orderId){
   let selectedText = [];
   selectedItemsSet.forEach(function(itemId){
     let item = o.items.find(it => it && it.id === itemId);
-    if(item) selectedText.push("• " + (item.name || "") + " - " + (item.qty || 1) + " " + (item.unit || "PCS"));
+    if(item) selectedText.push("• " + itemDisplayName(item) + " - " + (item.qty || 1) + " " + (item.unit || getDefaultUnit()));
   });
+  if(!selectedText.length){ showToast("Select items first"); return; }
   let textToCopy = selectedText.join("\n");
-  navigator.clipboard.writeText(textToCopy);
-  alert("Copied:\n" + textToCopy);
+  copyTextReliable(textToCopy, "Copied " + selectedText.length + " item(s)");
 }
 
 function markSelectedAsOrdered(orderId){
@@ -5143,7 +5202,7 @@ function openChatMsgMenu(msgId){
   document.body.appendChild(sheet);
   var byId = function(id, fn){ var el = document.getElementById(id); if(el) el.onclick = function(){ sheet.remove(); fn(); }; };
   byId("cmReply", function(){ setChatReply(m); });
-  byId("cmCopy", function(){ try { navigator.clipboard.writeText(m.text || ""); showToast("Copied"); } catch(e){} });
+  byId("cmCopy", function(){ copyTextReliable(m.text || "", "Copied"); });
   byId("cmRetry", function(){ retryChatMsg(m.id); });
   byId("cmOrder", function(){ openOrderDetail(m.orderId); });
   byId("cmDel", function(){ deleteChatMsg(m.id); });
